@@ -1,0 +1,120 @@
+{
+  "_comment": "Octail curated egg (plan §6.4), written for Octail: FiveM (Cfx.re's GTA V multiplayer server) with txAdmin. Cfx.re's official Linux build (fx.tar.xz): recommended or latest from Cfx.re's changelog API (changelogs-live.fivem.net/api/changelog/versions/linux/server, whose *_download addresses are on cfx-downloads.akamaized.net/prod/<id>/fx.tar.xz since 2026), a download address of that form, or an older build as <build>-<40 hex> from runtime.fivem.net's build_proot_linux artifacts (that listing now redirects to docs.fivem.net/docs/server-download, old build folders still download). The address is checked against those two forms, the archive is listed before unpacking and the install fails unless it holds run.sh and the FXServer binary (fx.tar.xz: run.sh and alpine/ at the top, alpine/opt/cfx-server/FXServer). txAdmin runs inside the server and is configured with its v8 TXHOST_* environment variables only (the txAdminPort and serverProfile convars are deprecated): TXHOST_TXA_PORT is its web port, a second allocation (TXADMIN_PORT, main port + 1), TXHOST_FXS_PORT forces the game port into server.cfg's endpoints, TXHOST_DATA_PATH keeps txData/ in the server folder and TXHOST_GAME_NAME limits the setup recipes to FiveM. The Cfx.re licence key (keymaster.fivem.net, cfxk_...) is a secret variable handed to txAdmin's deployer as TXHOST_DEFAULT_CFXKEY from the environment, never on the command line. Ready is txAdmin's port. There is no EULA flag: the Cfx.re terms are accepted when the owner creates the key. Download addresses, archive layout, run.sh and the TXHOST_* variables checked against the live API, a current fx.tar.xz (build 38435) and txAdmin's docs/env-config.md (2026-12-04); not yet run on a node: untested in tested.json.",
+  "meta": {
+    "version": "PLCN_v3",
+    "update_url": "https://raw.githubusercontent.com/sneakywrld/octail-eggs/main/standalone/fivem.json"
+  },
+  "uuid": "e8d6b7f1-f147-4f1f-b327-d81788573845",
+  "name": "FiveM",
+  "author": "octail@meowgafactory.com",
+  "description": "FiveM is Cfx.re's modification framework for Grand Theft Auto V: custom multiplayer servers with scripts, maps and roleplay frameworks, managed through txAdmin.",
+  "tags": [
+    "fivem",
+    "gta"
+  ],
+  "features": [
+    "pid_limit"
+  ],
+  "docker_images": {
+    "Debian": "ghcr.io/sneakywrld/octail-yolks:debian"
+  },
+  "file_denylist": [],
+  "startup_commands": {
+    "Default": "if [ ! -x ./run.sh ]; then echo \"The FiveM server is missing: reinstall the server (Settings, Reinstall).\"; exit 1; fi; if [ -n \"$FIVEM_LICENSE\" ]; then export TXHOST_DEFAULT_CFXKEY=\"$FIVEM_LICENSE\"; fi; export TXHOST_FXS_PORT={{SERVER_PORT}} TXHOST_TXA_PORT={{TXADMIN_PORT}} TXHOST_DATA_PATH=\"$PWD/txData\" TXHOST_GAME_NAME=fivem; exec ./run.sh"
+  },
+  "config": {
+    "files": {},
+    "startup": {},
+    "logs": {},
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\n# FiveM installation (Octail): the official Cfx.re Linux server build (fx.tar.xz) with txAdmin inside it. The\n# download address comes from Cfx.re's own changelog API (recommended or latest; cfx-downloads.akamaized.net), or is\n# given as such an address, or as an older build <build>-<40 hex commit> from runtime.fivem.net's artifacts. Cfx.re publishes no checksum, so the SHA-256 of the\n# download is printed, and checked against FIVEM_SHA256 when staff set one. The archive is listed before it is\n# unpacked (no absolute paths, no \"..\"), and the install fails unless run.sh and the FXServer binary are there.\n# txData/ (txAdmin's settings and the server data it deploys), resources and server.cfg stay on reinstall; the\n# server build (run.sh, alpine/) is replaced.\n#\n# Server files: /mnt/server\nset -euo pipefail\n\nfail() {\n\techo \"Installation failed: $*\"\n\texit 1\n}\n\n[ \"$(uname -m)\" = x86_64 ] || fail \"Cfx.re publishes its Linux server for x86_64 only (this node is $(uname -m))\"\n\nBUILD=\"${FIVEM_BUILD:-recommended}\"\nWANT=$(printf '%s' \"${FIVEM_SHA256:-}\" | tr 'A-F' 'a-f')\nif [ -n \"${WANT}\" ] && ! echo \"${WANT}\" | grep -Eq '^[0-9a-f]{64}$'; then\n\tfail \"FiveM SHA-256 must be 64 hex characters\"\nfi\nBASE=\"https://runtime.fivem.net/artifacts/fivem/build_proot_linux/master\"\nURL_RE='^https://(runtime\\.fivem\\.net/artifacts/fivem/build_proot_linux/master/[0-9]+-[0-9a-f]{40}|cfx-downloads\\.akamaized\\.net/prod/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/fx\\.tar\\.xz$'\n\ncase \"${BUILD}\" in\nrecommended | latest)\n\tAPI=$(curl -fsSL --connect-timeout 30 --max-time 60 --retry 3 \"https://changelogs-live.fivem.net/api/changelog/versions/linux/server\") ||\n\t\tfail \"Cfx.re's changelog API (changelogs-live.fivem.net) can't be reached; set FiveM Build to a build's fx.tar.xz address to skip it\"\n\tURL=$(printf '%s' \"${API}\" | jq -r \".${BUILD}_download // empty\" 2>/dev/null || true)\n\t[ -n \"${URL}\" ] || fail \"Cfx.re's changelog API names no ${BUILD} Linux server build\"\n\t;;\nhttps://*)\n\tURL=\"${BUILD}\"\n\t;;\n*)\n\techo \"${BUILD}\" | grep -Eq '^[0-9]+-[0-9a-f]{40}$' ||\n\t\tfail \"FiveM Build must be recommended, latest, a cfx-downloads.akamaized.net fx.tar.xz address or <build>-<40 hex characters>\"\n\tURL=\"${BASE}/${BUILD}/fx.tar.xz\"\n\t;;\nesac\necho \"${URL}\" | grep -Eq \"${URL_RE}\" || fail \"the download address ${URL} isn't a Cfx.re server build\"\n\nWORK=$(mktemp -d)\ntrap 'rm -rf \"${WORK}\"' EXIT\n\necho \"Downloading ${URL}\"\ncurl -fSL --connect-timeout 30 --max-time 1800 --retry 3 -o \"${WORK}/fx.tar.xz\" \"${URL}\" ||\n\tfail \"the download of ${URL} failed\"\n[ -s \"${WORK}/fx.tar.xz\" ] || fail \"the download of ${URL} is empty\"\nGOT=$(sha256sum \"${WORK}/fx.tar.xz\" | cut -d ' ' -f 1)\nif [ -n \"${WANT}\" ] && [ \"${GOT}\" != \"${WANT}\" ]; then\n\tfail \"the download doesn't match FiveM SHA-256 (expected ${WANT}, got ${GOT})\"\nfi\n\nLIST=$(tar -tJf \"${WORK}/fx.tar.xz\") || fail \"fx.tar.xz is damaged or not an xz archive\"\nif grep -Eq '(^/|(^|/)\\.\\.(/|$))' <<<\"${LIST}\"; then fail \"fx.tar.xz has paths outside the server folder\"; fi\ngrep -Eq '(^|\\./)run\\.sh$' <<<\"${LIST}\" || fail \"fx.tar.xz holds no run.sh\"\n\nmkdir -p /mnt/server\ncd /mnt/server\n## the server build is replaced; txData/, resources/ and server.cfg are not part of it\nrm -rf alpine run.sh\ntar -xJf \"${WORK}/fx.tar.xz\" -C /mnt/server || fail \"fx.tar.xz can't be unpacked\"\n[ -f run.sh ] || fail \"run.sh is missing after unpacking\"\nchmod 0755 run.sh\nFX=$(find alpine -type f -name FXServer 2>/dev/null | head -n 1)\n[ -n \"${FX}\" ] || fail \"the FXServer binary is missing after unpacking\"\nchmod 0755 \"${FX}\"\nmkdir -p txData\n\necho \"-----------------------------------------\"\necho \"Installation completed: FiveM server build (archive SHA-256 ${GOT}).\"\necho \"Start the server and open txAdmin on its port; its PIN is printed in the console.\"\necho \"-----------------------------------------\"",
+      "container": "ghcr.io/sneakywrld/octail-yolks:installer_debian",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "FiveM build",
+      "description": "The server build to install: recommended or latest (from Cfx.re's changelog), a Linux fx.tar.xz address from docs.fivem.net/docs/server-download (https://cfx-downloads.akamaized.net/prod/<id>/fx.tar.xz), or an older build as <number>-<40 hex characters>. Applied on the next reinstall.",
+      "env_variable": "FIVEM_BUILD",
+      "default_value": "recommended",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "required",
+        "string",
+        "max:120",
+        "regex:/^(recommended|latest|[0-9]+-[0-9a-f]{40}|https:\\/\\/cfx-downloads\\.akamaized\\.net\\/prod\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\/fx\\.tar\\.xz)$/"
+      ],
+      "sort": 1
+    },
+    {
+      "name": "FiveM SHA-256",
+      "description": "Optional: the SHA-256 of the build archive to pin the download to. Empty: the install prints the checksum of what it got.",
+      "env_variable": "FIVEM_SHA256",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": [
+        "nullable",
+        "string",
+        "regex:/^([0-9A-Fa-f]{64})?$/"
+      ],
+      "sort": 2
+    },
+    {
+      "name": "Cfx.re licence key",
+      "description": "Your server licence key from keymaster.fivem.net (cfxk_..., letters, numbers and underscores). txAdmin's setup fills it in for you; empty: you paste it there.",
+      "env_variable": "FIVEM_LICENSE",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "nullable",
+        "string",
+        "max:100",
+        "regex:/^[A-Za-z0-9_]{0,100}$/"
+      ],
+      "sort": 3,
+      "secret": true
+    },
+    {
+      "name": "txAdmin port",
+      "description": "txAdmin's web port, an allocation of its own (set when the server is created). Open http://<address>:<port> to set the server up; the PIN is in the console. txAdmin refuses 30120 here, and the game port can't be 40120.",
+      "env_variable": "TXADMIN_PORT",
+      "default_value": "40120",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": [
+        "required",
+        "integer",
+        "between:1024,65535"
+      ],
+      "sort": 4
+    }
+  ],
+  "x_octail": {
+    "category": "FiveM",
+    "pull_policy": "always",
+    "features": {
+      "port_vars": {
+        "TXADMIN_PORT": "primary+1"
+      },
+      "ready": {
+        "port": "TXADMIN_PORT",
+        "proto": "tcp"
+      },
+      "install_sandbox": {
+        "network": "internet",
+        "timeout_s": 1800
+      },
+      "resources": {
+        "memory_mb": 4096,
+        "disk_mb": 8192
+      }
+    }
+  }
+}

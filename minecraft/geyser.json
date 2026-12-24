@@ -132,6 +132,7 @@
   ],
   "x_octail": {
     "category": "Minecraft",
+    "pull_policy": "always",
     "features": {
       "install_sandbox": {
         "network": "internet",

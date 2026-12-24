@@ -182,6 +182,7 @@
   ],
   "x_octail": {
     "category": "Warfork",
+    "pull_policy": "always",
     "features": {
       "port_vars": {
         "HTTP_PORT": "primary+1"

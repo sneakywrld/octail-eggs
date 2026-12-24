@@ -1,5 +1,5 @@
 {
-  "_comment": "Octail curated egg (plan §6.4). Based on games-standalone terraria/tmodloader/egg-t-modloader.json (pelican-eggs, MIT licence). Octail changes the install script (the release from the GitHub API checked against the SHA-256 digest GitHub lists, the optional GitHub login really sent (upstream's alias never applied in a script), a version that doesn't exist fails instead of silently installing the latest, failures exit non-zero) and adds the terraria and tmodloader tags, generic TCP idle sleep (off until staff enable it per server), a broadcast command, install sandbox defaults and resource hints.",
+  "_comment": "Octail curated egg (plan §6.4). Based on games-standalone terraria/tmodloader/egg-t-modloader.json (pelican-eggs, MIT licence). Octail changes the install script (the release from GitHub without the rate-limited API, so upstream's optional GitHub login is gone, checked against the SHA-256 digest GitHub lists, a version that doesn't exist fails instead of silently installing the latest, failures exit non-zero) and adds the terraria and tmodloader tags, generic TCP idle sleep (off until staff enable it per server), a broadcast command, install sandbox defaults and resource hints.",
   "meta": {
     "version": "PTDL_v2",
     "update_url": "https://raw.githubusercontent.com/sneakywrld/octail-eggs/main/terraria/tmodloader.json"
@@ -18,7 +18,7 @@
     "Dotnet 8": "ghcr.io/sneakywrld/octail-yolks:dotnet_8"
   },
   "file_denylist": [],
-  "startup": "./tModLoaderServer -ip 0.0.0.0 -port {{SERVER_PORT}} -maxplayers {{MAX_PLAYERS}} -password \"{{SERVER_PASSWORD}}\" -motd \"{{MOTD}}\" -lang {{LANGUAGE}} -world ~/saves/Worlds/{{WORLD_NAME}}.wld -worldname {{WORLD_NAME}} -autocreate {{WORLD_SIZE}} -config serverconfig.txt -savedirectory ~/ -tmlsavedirectory ~/saves -modpath ~/mods",
+  "startup": "./tModLoaderServer -ip 0.0.0.0 -port {{SERVER_PORT}} -maxplayers {{MAX_PLAYERS}} -password \"{{SERVER_PASSWORD}}\" -motd \"{{MOTD}}\" -lang {{LANGUAGE}} -world ~/saves/Worlds/\"{{WORLD_NAME}}\".wld -worldname \"{{WORLD_NAME}}\" -autocreate {{WORLD_SIZE}} -config serverconfig.txt -savedirectory ~/ -tmlsavedirectory ~/saves -modpath ~/mods",
   "config": {
     "files": "{\r\n    \"serverconfig.txt\": {\r\n        \"parser\": \"file\",\r\n        \"find\": {\r\n            \"difficulty\": \"difficulty={{server.environment.DIFFICULTY}}\"\r\n        }\r\n    }\r\n}",
     "startup": "{\r\n    \"done\": \"Type 'help' for a list of commands\"\r\n}",
@@ -27,7 +27,7 @@
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/bash\n# Vanilla tModloader Installation Script (pelican-eggs, changed for Octail: the release from the GitHub API, checked\n# against the SHA-256 digest GitHub lists for it, the GitHub login actually sent when set, failures exit non-zero)\n#\n# Server Files: /mnt/server\nset -euo pipefail\n## install packages to get version and download links\napt-get update -qq\napt-get install -y -qq curl jq unzip file ca-certificates > /dev/null\n\nAUTH=()\nif [ -z \"${GITHUB_USER:-}\" ] && [ -z \"${GITHUB_OAUTH_TOKEN:-}\" ]; then\n    echo \"using anon api call\"\nelse\n    echo \"user and oauth token set\"\n    AUTH=(-u \"${GITHUB_USER:-}:${GITHUB_OAUTH_TOKEN:-}\")\nfi\n\n## get release info and download links: latest, or a tag such as v2025.12.3.0 (v0.11.8.9 and older: the legacy builds)\nVERSION=\"${VERSION:-latest}\"\nif [ \"$VERSION\" = \"latest\" ]; then\n    API=\"https://api.github.com/repos/tModLoader/tModLoader/releases/latest\"\nelse\n    API=\"https://api.github.com/repos/tModLoader/tModLoader/releases/tags/${VERSION}\"\nfi\nif ! RELEASE=$(curl -fsSL \"${AUTH[@]}\" \"$API\"); then\n    echo \"Installation failed: tModLoader release ${VERSION} wasn't found on GitHub.\"\n    exit 1\nfi\nTAG=$(echo \"$RELEASE\" | jq -r '.tag_name')\nif [[ \"$TAG\" == v0* ]]; then\n    ASSET=$(echo \"$RELEASE\" | jq -c '[.assets[] | select((.name | test(\"linux\"; \"i\")) and (.name | test(\"\\\\.(zip|tar\\\\.gz)$\"; \"i\")))][0] // empty')\nelse\n    ASSET=$(echo \"$RELEASE\" | jq -c '[.assets[] | select(.name | test(\"^tmodloader\\\\.zip$\"; \"i\"))][0] // empty')\nfi\nif [ -z \"$ASSET\" ]; then\n    echo \"Installation failed: release ${TAG} has no server download.\"\n    exit 1\nfi\nNAME=$(echo \"$ASSET\" | jq -r '.name')\nDOWNLOAD_LINK=$(echo \"$ASSET\" | jq -r '.browser_download_url')\nDIGEST=$(echo \"$ASSET\" | jq -r '.digest // empty')\n\n## mkdir and cd to /mnt/server/\nmkdir -p /mnt/server\ncd /mnt/server\n\n## download release\necho \"Downloading ${NAME} (${TAG})\"\ncurl -fsSL --retry 3 -o \"$NAME\" \"$DOWNLOAD_LINK\"\nif [ -n \"$DIGEST\" ]; then\n    if ! echo \"${DIGEST#sha256:}  ${NAME}\" | sha256sum -c --quiet -; then\n        rm -f \"$NAME\"\n        echo \"Installation failed: the download doesn't match its checksum.\"\n        exit 1\n    fi\nelse\n    echo \"GitHub lists no checksum for this release; not checked.\"\nfi\n\nFILETYPE=$(file -F ',' \"$NAME\" | cut -d',' -f2 | cut -d' ' -f2)\nif [ \"$FILETYPE\" == \"gzip\" ]; then\n    tar xzf \"$NAME\"\nelif [ \"$FILETYPE\" == \"Zip\" ]; then\n    unzip -q -o \"$NAME\"\nelse\n    rm -f \"$NAME\"\n    echo \"Installation failed: ${NAME} is neither a zip nor a tar.gz.\"\n    exit 1\nfi\n\nif [[ \"$TAG\" == v0* ]]; then\n    chmod +x tModLoaderServer.bin.x86_64\n    chmod +x tModLoaderServer\nelse\n    if [ ! -f tModLoader.dll ]; then\n        echo \"Installation failed: tModLoader.dll is missing after unpacking ${NAME}.\"\n        exit 1\n    fi\n    #tiny startup script for backward compatibility\n    echo 'dotnet tModLoader.dll -server \"$@\"' > tModLoaderServer\n    chmod +x tModLoaderServer\nfi\n\necho \"Cleaning up extra files.\"\nrm -rf terraria-server-*.zip \"$NAME\"\nif [[ \"$TAG\" != v0* ]]; then\n    rm -rf DedicatedServerUtils LaunchUtils PlatformVariantLibs tModPorter RecentGitHubCommits.txt ./*.bat ./*.sh\nfi\n\n## using config for difficulty as the startup parameter does not work -> config parser\nif [ -f /mnt/server/serverconfig.txt ]; then\n    sed -i 's/^#difficulty/difficulty/' /mnt/server/serverconfig.txt\nfi\ngrep -q '^difficulty=' /mnt/server/serverconfig.txt 2>/dev/null || echo 'difficulty=0' >> /mnt/server/serverconfig.txt\nmkdir -p /mnt/server/saves/Worlds /mnt/server/mods\n\n## install end\necho \"-----------------------------------------\"\necho \"Installation completed: tModLoader ${TAG}.\"\necho \"-----------------------------------------\"\n",
+      "script": "#!/bin/bash\n# Vanilla tModloader Installation Script (pelican-eggs, changed for Octail: the release from GitHub without the\n# rate-limited API, checked against the SHA-256 digest GitHub lists for it, failures exit non-zero)\n#\n# Server Files: /mnt/server\nset -euo pipefail\n## install packages to get version and download links\n## Octail: the install image has these; the package mirrors are only needed when one is missing\nif ! dpkg -s curl jq unzip file ca-certificates > /dev/null 2>&1; then\n    apt-get update -qq\n    apt-get install -y -qq curl jq unzip file ca-certificates > /dev/null\nfi\n\n## GitHub releases without GitHub's REST API (60 calls an hour per address, too few for a busy node): the newest tag\n## from github.com's /releases/latest redirect, a release's files and their SHA-256 from its file list page.\ngh_latest_tag() {\n    local loc\n    loc=$(curl -fsS --proto '=https' -o /dev/null -w '%{redirect_url}' --connect-timeout 30 --max-time 60 --retry 3 \"https://github.com/$1/releases/latest\") || return 1\n    case \"$loc\" in\n        */releases/tag/?*) printf '%s\\n' \"${loc##*/releases/tag/}\" ;;\n        *) return 1 ;;\n    esac\n}\ngh_files() { curl -fsSL --proto '=https' --connect-timeout 30 --max-time 60 --retry 3 \"https://github.com/$1/releases/expanded_assets/$2\"; }\ngh_names() { printf '%s\\n' \"$1\" | grep -o 'href=\"[^\"]*/releases/download/[^\"]*\"' | sed 's|^.*/||; s|\"$||' | awk '!s[$0]++' || true; }\ngh_sha256() { printf '%s\\n' \"$1\" | grep -F \"digest for $2\\\"\" | grep -o 'sha256:[0-9a-fA-F]\\{64\\}' | head -n 1 | cut -c8- | tr 'A-F' 'a-f' || true; }\n\n## get release info and download links: latest, or a tag such as v2025.12.3.0 (v0.11.8.9 and older: the legacy builds)\nREPO=tModLoader/tModLoader\nVERSION=\"${VERSION:-latest}\"\nif [ \"$VERSION\" = \"latest\" ]; then\n    if ! TAG=$(gh_latest_tag \"$REPO\"); then\n        echo \"Installation failed: the newest tModLoader release couldn't be read from GitHub.\"\n        exit 1\n    fi\nelse\n    TAG=\"$VERSION\"\nfi\nif ! FILES=$(gh_files \"$REPO\" \"$TAG\"); then\n    echo \"Installation failed: tModLoader release ${VERSION} wasn't found on GitHub.\"\n    exit 1\nfi\nif [[ \"$TAG\" == v0* ]]; then\n    NAME=$(gh_names \"$FILES\" | grep -iE 'linux.*\\.(zip|tar\\.gz)$' | head -n 1 || true)\nelse\n    NAME=$(gh_names \"$FILES\" | grep -iE '^tmodloader\\.zip$' | head -n 1 || true)\nfi\nif [ -z \"$NAME\" ]; then\n    echo \"Installation failed: release ${TAG} has no server download.\"\n    exit 1\nfi\nDOWNLOAD_LINK=\"https://github.com/${REPO}/releases/download/${TAG}/${NAME}\"\nDIGEST=$(gh_sha256 \"$FILES\" \"$NAME\")\n\n## mkdir and cd to /mnt/server/\nmkdir -p /mnt/server\ncd /mnt/server\n\n## download release\necho \"Downloading ${NAME} (${TAG})\"\ncurl -fsSL --retry 3 -o \"$NAME\" \"$DOWNLOAD_LINK\"\nif [ -n \"$DIGEST\" ]; then\n    if ! echo \"${DIGEST#sha256:}  ${NAME}\" | sha256sum -c --quiet -; then\n        rm -f \"$NAME\"\n        echo \"Installation failed: the download doesn't match its checksum.\"\n        exit 1\n    fi\nelse\n    echo \"GitHub lists no checksum for this release; not checked.\"\nfi\n\nFILETYPE=$(file -F ',' \"$NAME\" | cut -d',' -f2 | cut -d' ' -f2)\nif [ \"$FILETYPE\" == \"gzip\" ]; then\n    tar xzf \"$NAME\"\nelif [ \"$FILETYPE\" == \"Zip\" ]; then\n    unzip -q -o \"$NAME\"\nelse\n    rm -f \"$NAME\"\n    echo \"Installation failed: ${NAME} is neither a zip nor a tar.gz.\"\n    exit 1\nfi\n\nif [[ \"$TAG\" == v0* ]]; then\n    chmod +x tModLoaderServer.bin.x86_64\n    chmod +x tModLoaderServer\nelse\n    if [ ! -f tModLoader.dll ]; then\n        echo \"Installation failed: tModLoader.dll is missing after unpacking ${NAME}.\"\n        exit 1\n    fi\n    #tiny startup script for backward compatibility\n    echo 'dotnet tModLoader.dll -server \"$@\"' > tModLoaderServer\n    chmod +x tModLoaderServer\nfi\n\necho \"Cleaning up extra files.\"\nrm -rf terraria-server-*.zip \"$NAME\"\nif [[ \"$TAG\" != v0* ]]; then\n    rm -rf DedicatedServerUtils LaunchUtils PlatformVariantLibs tModPorter RecentGitHubCommits.txt ./*.bat ./*.sh\nfi\n\n## using config for difficulty as the startup parameter does not work -> config parser\nif [ -f /mnt/server/serverconfig.txt ]; then\n    sed -i 's/^#difficulty/difficulty/' /mnt/server/serverconfig.txt\nfi\ngrep -q '^difficulty=' /mnt/server/serverconfig.txt 2>/dev/null || echo 'difficulty=0' >> /mnt/server/serverconfig.txt\nmkdir -p /mnt/server/saves/Worlds /mnt/server/mods\n\n## install end\necho \"-----------------------------------------\"\necho \"Installation completed: tModLoader ${TAG}.\"\necho \"-----------------------------------------\"\n",
       "container": "ghcr.io/sneakywrld/octail-yolks:installer_debian",
       "entrypoint": "bash"
     }
@@ -41,7 +41,7 @@
       "default_value": "world",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "required|string|max:20",
+      "rules": "required|string|max:20|regex:/^[^\\/\\\\\"\\r\\n]*$/",
       "field_type": "text"
     },
     {
@@ -75,28 +75,6 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "required|string|regex:/^(latest|v\\d+(\\.\\d+)*)$/|max:20",
-      "field_type": "text"
-    },
-    {
-      "sort": 5,
-      "name": "GitHub User",
-      "description": "GitHub user to use for api calls.\r\n\r\nThis only needs to be set if you hit the GitHub API too often across multiple servers.",
-      "env_variable": "GITHUB_USER",
-      "default_value": "",
-      "user_viewable": false,
-      "user_editable": false,
-      "rules": "string|nullable",
-      "field_type": "text"
-    },
-    {
-      "sort": 6,
-      "name": "GitHub OAuth Token",
-      "description": "This can be either an OAuth or a Personal Access Token.\r\n\r\nThis is required for the install is you set a user.",
-      "env_variable": "GITHUB_OAUTH_TOKEN",
-      "default_value": "",
-      "user_viewable": false,
-      "user_editable": false,
-      "rules": "string|nullable",
       "field_type": "text"
     },
     {
@@ -146,6 +124,7 @@
   ],
   "x_octail": {
     "category": "Terraria",
+    "pull_policy": "always",
     "features": {
       "sleep": {
         "mode": "tcp"
@@ -158,11 +137,6 @@
       "resources": {
         "memory_mb": 3072,
         "disk_mb": 6144
-      }
-    },
-    "variables": {
-      "GITHUB_OAUTH_TOKEN": {
-        "secret": true
       }
     }
   }

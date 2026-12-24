@@ -4,9 +4,9 @@
 
 The eggs added, changed and removed by each publish.
 
-## 2026-11-01
+## 2026-12-24
 
-First publish: 158 eggs.
+First publish: 161 eggs.
 
 Added:
 
@@ -135,8 +135,10 @@ Added:
 - `standalone/ddnet.json`
 - `standalone/et-legacy.json`
 - `standalone/factorio.json`
+- `standalone/fivem.json`
 - `standalone/hytale.json`
 - `standalone/luanti.json`
+- `standalone/meowgafactory.json`
 - `standalone/mindustry.json`
 - `standalone/openarena.json`
 - `standalone/openra.json`
@@ -151,6 +153,7 @@ Added:
 - `standalone/unreal-tournament-99.json`
 - `standalone/unvanquished.json`
 - `standalone/urban-terror.json`
+- `standalone/veloren.json`
 - `standalone/vintage-story.json`
 - `standalone/xonotic.json`
 - `voice/mumble.json`

@@ -183,6 +183,7 @@
   ],
   "x_octail": {
     "category": "Racing",
+    "pull_policy": "always",
     "features": {
       "steam_login": {
         "required": true

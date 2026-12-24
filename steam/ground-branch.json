@@ -180,6 +180,7 @@
   ],
   "x_octail": {
     "category": "Ground Branch",
+    "pull_policy": "always",
     "features": {
       "no_console_input": true,
       "player_query": {

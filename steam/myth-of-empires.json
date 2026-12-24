@@ -252,6 +252,7 @@
   ],
   "x_octail": {
     "category": "Myth of Empires",
+    "pull_policy": "always",
     "features": {
       "no_console_input": true,
       "player_query": {

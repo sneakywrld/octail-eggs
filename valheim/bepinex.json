@@ -162,9 +162,9 @@
     {
       "sort": 2,
       "name": "Server Password",
-      "description": "Server password.",
+      "description": "Server password, 5 to 20 characters. It must not be part of the server name (Valheim refuses to start then). Each new server gets its own random password; change it here.",
       "env_variable": "PASSWORD",
-      "default_value": "secret",
+      "default_value": "",
       "user_viewable": true,
       "user_editable": true,
       "rules": [
@@ -281,6 +281,9 @@
   "x_octail": {
     "category": "Valheim",
     "features": {
+      "generated_passwords": [
+        "PASSWORD"
+      ],
       "player_query": {
         "type": "a2s",
         "port_var": "QUERY_PORT"

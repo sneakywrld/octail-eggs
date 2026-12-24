@@ -244,6 +244,7 @@
   ],
   "x_octail": {
     "category": "Empyrion",
+    "pull_policy": "always",
     "features": {
       "no_console_input": true,
       "fixed_ports": {

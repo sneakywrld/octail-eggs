@@ -144,6 +144,7 @@
   ],
   "x_octail": {
     "category": "OpenTTD",
+    "pull_policy": "always",
     "features": {
       "sleep": {
         "mode": "tcp"

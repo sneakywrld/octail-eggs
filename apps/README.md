@@ -17,7 +17,7 @@ Back to [all eggs](../README.md#apps).
 | PostgreSQL | [postgresql.json](postgresql.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-23](../TESTED.md#apps-postgresql) | no console input, start detected by port |
 | Python App | [python-app.json](python-app.json) | [`python_3.15`](https://github.com/sneakywrld/octail-yolks#python_3.15) [`python_3.14`](https://github.com/sneakywrld/octail-yolks#python_3.14) [`python_3.13`](https://github.com/sneakywrld/octail-yolks#python_3.13) [`python_3.12`](https://github.com/sneakywrld/octail-yolks#python_3.12) | – | [✓ 2026-10-24](../TESTED.md#apps-python-app) | start detected by port |
 | Red-DiscordBot | [red-discordbot.json](red-discordbot.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [—](../TESTED.md#apps-red-discordbot) | no console input |
-| Uptime Kuma | [uptime-kuma.json](uptime-kuma.json) | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | – | [✓ 2026-10-23](../TESTED.md#apps-uptime-kuma) | no console input, start detected by port |
+| Uptime Kuma | [uptime-kuma.json](uptime-kuma.json) | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | – | [✓ 2026-12-24](../TESTED.md#apps-uptime-kuma) | no console input, start detected by port |
 | Valkey (Redis-compatible) | [valkey.json](valkey.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-23](../TESTED.md#apps-valkey) | no console input, start detected by port |
 
 Extra ports are the ports Octail assigns next to the primary one (`+1` = primary port + 1). Notes: RCON (and its protocol), the Players tab or a player count, idle sleep (wake on connect), Wine/Proton and other things to know.

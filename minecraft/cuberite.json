@@ -70,6 +70,7 @@
   ],
   "x_octail": {
     "category": "Minecraft",
+    "pull_policy": "always",
     "features": {
       "broadcast_command": "say {message}",
       "sleep": "minecraft_java",

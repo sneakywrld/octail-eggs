@@ -184,6 +184,7 @@
   ],
   "x_octail": {
     "category": "Quake",
+    "pull_policy": "always",
     "features": {
       "broadcast_command": "say {message}",
       "port_vars": {

@@ -1,0 +1,89 @@
+{
+  "_comment": "Octail curated egg (plan §6.4), written for Octail: Veloren, the open-source voxel RPG. The official Linux weekly release from download.veloren.net (the full game archive, which holds veloren-server-cli and assets/) (an archive; the install lists it before unpacking, refuses paths outside the server folder and fails unless it holds veloren-server-cli), optionally pinned by SHA-256. Veloren has no port option on its command line: settings.ron holds the address, so the start line writes a minimal one (a RON file where every missing field takes its default; the field is gameserver_protocols, a list of Tcp addresses) when there is none and sets the port in an existing one before every start. The plain stdin/stdout console is the default (the full-screen UI is opt-in with -t); it reads commands from stdin (server-cli's tui_runner), so the stop command is \"shutdown immediate\" (a bare \"shutdown\" doesn't parse: immediate, graceful <seconds> or cancel is required, server-cli/src/cli.rs). userdata/ (world, settings, admin and ban lists) stays on reinstall. No EULA. Download URL, archive contents, settings.ron path and fields checked against the live download and the master source (2026-11-20), the stop command and the settings.ron fields again on 2026-12-04; not yet run on a node: untested in tested.json.",
+  "meta": {
+    "version": "PLCN_v3",
+    "update_url": "https://raw.githubusercontent.com/sneakywrld/octail-eggs/main/standalone/veloren.json"
+  },
+  "uuid": "4af14181-9dad-4229-a42d-111e6d69d6fb",
+  "name": "Veloren",
+  "author": "octail@meowgafactory.com",
+  "description": "Veloren is a free, open-source multiplayer voxel RPG: explore a generated world, fight, craft and build with other players.",
+  "tags": [
+    "veloren",
+    "open-source"
+  ],
+  "features": [
+    "pid_limit"
+  ],
+  "docker_images": {
+    "SteamCMD (Ubuntu)": "ghcr.io/sneakywrld/octail-yolks:steamcmd_ubuntu"
+  },
+  "file_denylist": [],
+  "startup_commands": {
+    "Default": "if [ ! -x ./veloren-server-cli ]; then echo \"The Veloren server is missing: reinstall the server (Settings, Reinstall).\"; exit 1; fi; export VELOREN_USERDATA=\"$PWD/userdata\" VELOREN_ASSETS=\"$PWD/assets\"; S=\"$VELOREN_USERDATA/server/server_config/settings.ron\"; mkdir -p \"$(dirname \"$S\")\"; if [ -f \"$S\" ]; then sed -i -E '/^[[:space:]]*(gameserver_)?address:/ s/:[0-9]+\"/:{{SERVER_PORT}}\"/' \"$S\"; else printf '(\\n    gameserver_protocols: [\\n        Tcp(\\n            address: \"0.0.0.0:{{SERVER_PORT}}\",\\n        ),\\n    ],\\n)\\n' > \"$S\"; fi; exec ./veloren-server-cli"
+  },
+  "config": {
+    "files": {},
+    "startup": {
+      "done": "Server is ready to accept connections"
+    },
+    "logs": {},
+    "stop": "shutdown immediate"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\n# Veloren installation (Octail): the official weekly release from download.veloren.net (the build Airshipper, the\n# game's launcher, installs too), Linux x86_64 only. Veloren publishes no checksum next to it, so the SHA-256 of what\n# was downloaded is printed, and checked against VELOREN_SHA256 when staff set one. The archive is listed before it is\n# unpacked (no absolute paths, no \"..\"), and the install fails unless it holds veloren-server-cli.\n# userdata/ (world, settings, admin and ban lists) stays on reinstall; the binary and assets/ are replaced.\n#\n# Server files: /mnt/server\nset -euo pipefail\n\nfail() {\n\techo \"Installation failed: $*\"\n\texit 1\n}\n\n[ \"$(uname -m)\" = x86_64 ] || fail \"Veloren's server is published for Linux x86_64 only (this node is $(uname -m))\"\n\nURL=\"${VELOREN_URL:-https://download.veloren.net/latest/linux/x86_64/weekly}\"\nWANT=$(printf '%s' \"${VELOREN_SHA256:-}\" | tr 'A-F' 'a-f')\ncase \"${URL}\" in\nhttps://*) ;;\n*) fail \"the download address must start with https://\" ;;\nesac\nif [ -n \"${WANT}\" ] && ! echo \"${WANT}\" | grep -Eq '^[0-9a-f]{64}$'; then\n\tfail \"Veloren SHA-256 must be 64 hex characters\"\nfi\n\n# In the server folder, not /tmp: the installer's /tmp is small and the unpacked game is about 1.5 GB.\nmkdir -p /mnt/server\nWORK=$(mktemp -d -p /mnt/server .veloren-install.XXXXXX)\ntrap 'rm -rf \"${WORK}\"' EXIT\n\necho \"Downloading ${URL}\"\ncurl -fSL --connect-timeout 30 --max-time 1200 --retry 3 -o \"${WORK}/veloren-server.archive\" \"${URL}\" ||\n\tfail \"the download of ${URL} failed\"\n[ -s \"${WORK}/veloren-server.archive\" ] || fail \"the download of ${URL} is empty\"\nGOT=$(sha256sum \"${WORK}/veloren-server.archive\" | cut -d ' ' -f 1)\nif [ -n \"${WANT}\" ] && [ \"${GOT}\" != \"${WANT}\" ]; then\n\tfail \"the download doesn't match Veloren SHA-256 (expected ${WANT}, got ${GOT})\"\nfi\n\n# A zip (what the release is) or a tar.gz: list it first, refuse paths outside the server folder.\nmkdir -p \"${WORK}/unpack\"\nif unzip -tq \"${WORK}/veloren-server.archive\" >/dev/null 2>&1; then\n\tLIST=$(unzip -Z1 \"${WORK}/veloren-server.archive\") || fail \"the archive can't be read\"\n\tif grep -Eq '(^/|(^|/)\\.\\.(/|$))' <<<\"${LIST}\"; then fail \"the archive has paths outside the server folder\"; fi\n\tunzip -q -o \"${WORK}/veloren-server.archive\" -d \"${WORK}/unpack\" || fail \"the archive can't be unpacked\"\nelif LIST=$(tar -tzf \"${WORK}/veloren-server.archive\" 2>/dev/null); then\n\tif grep -Eq '(^/|(^|/)\\.\\.(/|$))' <<<\"${LIST}\"; then fail \"the archive has paths outside the server folder\"; fi\n\ttar -xzf \"${WORK}/veloren-server.archive\" -C \"${WORK}/unpack\" || fail \"the archive can't be unpacked\"\nelse\n\tfail \"${URL} is neither a zip nor a tar.gz archive (is the address still the server download?)\"\nfi\n\nBIN=$(find \"${WORK}/unpack\" -type f -name veloren-server-cli | head -n 1)\n[ -n \"${BIN}\" ] || fail \"the archive holds no veloren-server-cli\"\nROOT=$(dirname \"${BIN}\")\n\nmkdir -p /mnt/server\ncd /mnt/server\nrm -rf assets\nif [ -d \"${ROOT}/assets\" ]; then\n\tmv \"${ROOT}/assets\" assets\nelse\n\techo \"Note: the archive has no assets/ folder; the server uses the assets built into the binary.\"\nfi\nmv -f \"${BIN}\" veloren-server-cli\nchmod 0755 veloren-server-cli\n[ -x veloren-server-cli ] || fail \"veloren-server-cli is not executable after the install\"\nmkdir -p userdata\n\necho \"-----------------------------------------\"\necho \"Installation completed: Veloren server-cli (archive SHA-256 ${GOT}).\"\necho \"-----------------------------------------\"",
+      "container": "ghcr.io/sneakywrld/octail-yolks:installer_debian",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Download address",
+      "description": "Where the install downloads the server-cli archive from (https only). Veloren's own weekly release by default (use /latest/linux/x86_64/nightly for the nightly). Applied on the next reinstall.",
+      "env_variable": "VELOREN_URL",
+      "default_value": "https://download.veloren.net/latest/linux/x86_64/weekly",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": [
+        "required",
+        "string",
+        "max:200",
+        "regex:/^https:\\/\\/[A-Za-z0-9.-]+\\/[A-Za-z0-9._~\\/%?=&+-]*$/"
+      ],
+      "sort": 1
+    },
+    {
+      "name": "Veloren SHA-256",
+      "description": "Optional: the SHA-256 of the archive to pin the download to. Empty: the install prints the checksum of what it got but accepts the newest weekly.",
+      "env_variable": "VELOREN_SHA256",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": [
+        "nullable",
+        "string",
+        "regex:/^([0-9A-Fa-f]{64})?$/"
+      ],
+      "sort": 2
+    }
+  ],
+  "x_octail": {
+    "category": "Veloren",
+    "pull_policy": "always",
+    "features": {
+      "ready": {
+        "port": "primary",
+        "proto": "tcp"
+      },
+      "install_sandbox": {
+        "network": "internet",
+        "timeout_s": 1800
+      },
+      "resources": {
+        "memory_mb": 4096,
+        "disk_mb": 4096
+      }
+    }
+  }
+}

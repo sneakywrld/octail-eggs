@@ -146,6 +146,7 @@
   ],
   "x_octail": {
     "category": "Unturned",
+    "pull_policy": "always",
     "features": {
       "player_query": {
         "type": "a2s",

@@ -6,14 +6,14 @@ The last real run of each egg on one of Octail's nodes, with the runtime image i
 its ready line (or its bound game port, for eggs that detect the start that way), sent a console command, stopped.
 A run is limited like a customer server (the memory limit below).
 
-143 of 158 eggs have a run on the current images: 143 passed, 0 failed.
+146 of 161 eggs have a run on the current images: 146 passed, 0 failed.
 15 couldn't be run yet and 0 haven't been tried on these images.
 
 | Egg | Result | Date | Image | Ready | Memory peak / limit | Node | Earlier | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <a name="minecraft-arclight"></a>[minecraft/arclight.json](minecraft/arclight.json) | ✓ passed | 2026-10-13 | [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) | 52 s | 773 / 4096 MiB | node1 | – | – |
 | <a name="minecraft-bedrock"></a>[minecraft/bedrock.json](minecraft/bedrock.json) | ✓ passed | 2026-10-23 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 2 s | 241 / 1024 MiB | node1 | – | – |
-| <a name="minecraft-bungeecord"></a>[minecraft/bungeecord.json](minecraft/bungeecord.json) | ✓ passed | 2026-10-12 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 7 s | 155 / 1024 MiB | node1 | – | – |
+| <a name="minecraft-bungeecord"></a>[minecraft/bungeecord.json](minecraft/bungeecord.json) | ✓ passed | 2026-12-24 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 8 s | 129 / 1024 MiB | wings-fr1 | – | – |
 | <a name="minecraft-cuberite"></a>[minecraft/cuberite.json](minecraft/cuberite.json) | ✓ passed | 2026-10-23 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 14 s | 217 / 1024 MiB | node1 | – | – |
 | <a name="minecraft-fabric"></a>[minecraft/fabric.json](minecraft/fabric.json) | ✓ passed | 2026-10-13 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 13 s | 455 / 4096 MiB | node1 | – | – |
 | <a name="minecraft-folia"></a>[minecraft/folia.json](minecraft/folia.json) | ✓ passed | 2026-10-24 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 19 s | 807 / 8192 MiB | node1 | ✗ 2026-10-23 (ghcr.io/sneakywrld/octail-yolks:java_25) | – |
@@ -30,7 +30,7 @@ A run is limited like a customer server (the memory limit below).
 | <a name="minecraft-pufferfish"></a>[minecraft/pufferfish.json](minecraft/pufferfish.json) | ✓ passed | 2026-10-24 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 30 s | 1200 / 4096 MiB | node1 | ✗ 2026-10-23 (ghcr.io/sneakywrld/octail-yolks:java_25) | – |
 | <a name="minecraft-purpur"></a>[minecraft/purpur.json](minecraft/purpur.json) | ✓ passed | 2026-10-13 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 22 s | 823 / 4096 MiB | node1 | – | – |
 | <a name="minecraft-quilt"></a>[minecraft/quilt.json](minecraft/quilt.json) | ✓ passed | 2026-10-13 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 18 s | 703 / 4096 MiB | node1 | – | – |
-| <a name="minecraft-spigot"></a>[minecraft/spigot.json](minecraft/spigot.json) | ✓ passed | 2026-10-24 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 19 s | 507 / 4096 MiB | node1 | ✗ 2026-10-23 (ghcr.io/sneakywrld/octail-yolks:java_25) | – |
+| <a name="minecraft-spigot"></a>[minecraft/spigot.json](minecraft/spigot.json) | ✓ passed | 2026-12-24 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 18 s | 536 / 2048 MiB | wings-fr1 | ✗ 2026-10-23 (ghcr.io/sneakywrld/octail-yolks:java_25) | – |
 | <a name="minecraft-sponge"></a>[minecraft/sponge.json](minecraft/sponge.json) | ✓ passed | 2026-10-24 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 46 s | 917 / 4096 MiB | node1 | ✗ 2026-10-23 (ghcr.io/sneakywrld/octail-yolks:java_25) | – |
 | <a name="minecraft-vanilla"></a>[minecraft/vanilla.json](minecraft/vanilla.json) | ✓ passed | 2026-10-24 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 14 s | 447 / 4096 MiB | wings-fr1 | – | – |
 | <a name="minecraft-velocity"></a>[minecraft/velocity.json](minecraft/velocity.json) | ✓ passed | 2026-10-23 | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 2 s | 229 / 1024 MiB | node1 | ✓ 2026-10-12 (ghcr.io/sneakywrld/octail-yolks:java_25) | – |
@@ -136,8 +136,10 @@ A run is limited like a customer server (the memory limit below).
 | <a name="standalone-ddnet"></a>[standalone/ddnet.json](standalone/ddnet.json) | ✓ passed | 2026-10-12 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 1 s | 51 / 512 MiB | node1 | – | – |
 | <a name="standalone-et-legacy"></a>[standalone/et-legacy.json](standalone/et-legacy.json) | ✓ passed | 2026-10-23 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 1 s | 111 / 512 MiB | node1 | – | – |
 | <a name="standalone-factorio"></a>[standalone/factorio.json](standalone/factorio.json) | ✓ passed | 2026-10-24 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 2 s | 389 / 2048 MiB | node1 | ✗ 2026-10-23 (ghcr.io/sneakywrld/octail-yolks:debian) | – |
+| <a name="standalone-fivem"></a>[standalone/fivem.json](standalone/fivem.json) | ✓ passed | 2026-12-04 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | – | wings-fr1 | – | – |
 | <a name="standalone-hytale"></a>[standalone/hytale.json](standalone/hytale.json) | not run | – | – | – | – | – | – | needs a Hytale account that owns the game: the owner signs in with /auth login device in the console on the first start, then /update download fetches the game files (about 3.5 GB); not yet run on a node |
 | <a name="standalone-luanti"></a>[standalone/luanti.json](standalone/luanti.json) | ✓ passed | 2026-10-12 | [`alpine`](https://github.com/sneakywrld/octail-yolks#alpine) | 2 s | 18 / 1024 MiB | node1 | – | – |
+| <a name="standalone-meowgafactory"></a>[standalone/meowgafactory.json](standalone/meowgafactory.json) | ✓ passed | 2026-12-24 | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | 9 s | 842 / 2048 MiB | wings-fr1 | – | – |
 | <a name="standalone-mindustry"></a>[standalone/mindustry.json](standalone/mindustry.json) | ✓ passed | 2026-10-12 | [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) | 4 s | 174 / 2048 MiB | node1 | ✓ 2026-10-09 (upstream) | – |
 | <a name="standalone-openarena"></a>[standalone/openarena.json](standalone/openarena.json) | ✓ passed | 2026-10-13 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 1 s | 22 / 512 MiB | node1 | – | – |
 | <a name="standalone-openra"></a>[standalone/openra.json](standalone/openra.json) | ✓ passed | 2026-10-23 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 1 s | 0 / 1024 MiB | node1 | – | – |
@@ -152,6 +154,7 @@ A run is limited like a customer server (the memory limit below).
 | <a name="standalone-unreal-tournament-99"></a>[standalone/unreal-tournament-99.json](standalone/unreal-tournament-99.json) | ✓ passed | 2026-10-16 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 1 s | 31 / 512 MiB | node1 | ✗ 2026-10-13 (ghcr.io/sneakywrld/octail-yolks:debian) | – |
 | <a name="standalone-unvanquished"></a>[standalone/unvanquished.json](standalone/unvanquished.json) | ✓ passed | 2026-10-24 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 1 s | 48 / 1024 MiB | node1 | ✗ 2026-10-23 (ghcr.io/sneakywrld/octail-yolks:debian) | – |
 | <a name="standalone-urban-terror"></a>[standalone/urban-terror.json](standalone/urban-terror.json) | ✓ passed | 2026-10-13 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 1 s | 94 / 512 MiB | node1 | – | – |
+| <a name="standalone-veloren"></a>[standalone/veloren.json](standalone/veloren.json) | ✓ passed | 2026-12-04 | [`steamcmd_ubuntu`](https://github.com/sneakywrld/octail-yolks#steamcmd_ubuntu) | – | – | wings-fr1 | – | – |
 | <a name="standalone-vintage-story"></a>[standalone/vintage-story.json](standalone/vintage-story.json) | ✓ passed | 2026-10-12 | [`dotnet_10`](https://github.com/sneakywrld/octail-yolks#dotnet_10) | 33 s | 1182 / 3072 MiB | node1 | ✓ 2026-10-08 (upstream) | – |
 | <a name="standalone-xonotic"></a>[standalone/xonotic.json](standalone/xonotic.json) | ✓ passed | 2026-10-12 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 1 s | 386 / 1024 MiB | node1 | – | – |
 | <a name="voice-mumble"></a>[voice/mumble.json](voice/mumble.json) | ✓ passed | 2026-10-12 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 2 s | 6 / 256 MiB | node1 | – | – |
@@ -166,7 +169,7 @@ A run is limited like a customer server (the memory limit below).
 | <a name="apps-postgresql"></a>[apps/postgresql.json](apps/postgresql.json) | ✓ passed | 2026-10-23 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 1 s | 20 / 1024 MiB | node1 | – | – |
 | <a name="apps-python-app"></a>[apps/python-app.json](apps/python-app.json) | ✓ passed | 2026-10-24 | [`python_3.14`](https://github.com/sneakywrld/octail-yolks#python_3.14) | 3 s | 82 / 512 MiB | node1 | ✗ 2026-10-23 (ghcr.io/sneakywrld/octail-yolks:python_3.14) | – |
 | <a name="apps-red-discordbot"></a>[apps/red-discordbot.json](apps/red-discordbot.json) | not run | – | – | – | – | – | – | needs a Discord bot token (RED_TOKEN) |
-| <a name="apps-uptime-kuma"></a>[apps/uptime-kuma.json](apps/uptime-kuma.json) | ✓ passed | 2026-10-23 | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | 23 s | 404 / 512 MiB | node1 | – | – |
+| <a name="apps-uptime-kuma"></a>[apps/uptime-kuma.json](apps/uptime-kuma.json) | ✓ passed | 2026-12-24 | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | 18 s | 405 / 512 MiB | wings-fr1 | – | – |
 | <a name="apps-valkey"></a>[apps/valkey.json](apps/valkey.json) | ✓ passed | 2026-10-23 | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 1 s | 4 / 512 MiB | node1 | – | – |
 | <a name="testing-test-game"></a>[testing/test-game.json](testing/test-game.json) | ✓ passed | 2026-10-24 | [`alpine`](https://github.com/sneakywrld/octail-yolks#alpine) | 2 s | 1 / 7398 MiB | wings-fr1 | – | – |
 

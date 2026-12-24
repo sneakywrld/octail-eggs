@@ -91,6 +91,7 @@
   ],
   "x_octail": {
     "category": "Voice",
+    "pull_policy": "always",
     "features": {
       "eula_variable": {
         "env": "TS3SERVER_LICENSE",

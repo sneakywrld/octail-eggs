@@ -250,6 +250,7 @@
   ],
   "x_octail": {
     "category": "DayZ",
+    "pull_policy": "always",
     "features": {
       "steam_login": {
         "required": true

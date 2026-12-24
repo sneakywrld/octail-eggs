@@ -216,6 +216,7 @@
   ],
   "x_octail": {
     "category": "Rising World",
+    "pull_policy": "always",
     "features": {
       "port_vars": {
         "RCON_PORT": "primary-2"

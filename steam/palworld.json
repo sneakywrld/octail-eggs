@@ -1,5 +1,5 @@
 {
-  "_comment": "Octail curated egg (plan §6.4). Based on games-steamcmd palworld/egg-palworld.yaml (pelican-eggs, MIT licence), converted to JSON. Console input goes through the egg's own in-container RCON client, as upstream (the RCON port stays inside the container). Octail adds the palworld tag, generic UDP idle sleep (off until staff enable it per server), install sandbox defaults and resource hints. SteamCMD is retried up to 3 times: its first run on a fresh install often fails with \"Missing configuration\". Octail also turns on Palworld's REST API (a published `REST_API_PORT`, written into `OptionSettings` before every start the same way the parser tool writes the other settings there) so the Players tab can list, kick, ban and unban over it; the API is LAN-only, so only Tentacle calls it, never the browser. The config parser is pinned to a release (PARSER_VERSION, v1.0.24) and checked against its SHA-256 (PARSER_SHA256 for another release) instead of the latest release unchecked; a missing server binary or parser fails the install, and a reinstall keeps PalWorldSettings.ini instead of replacing it with the defaults. Broadcasts (restart warnings, schedules) go through the console as `Broadcast` with underscores for spaces. SteamCMD exits 0 even when an install failed (Missing configuration), so its retry loop counts a run as done only on SteamCMD's \"Success! App\" line.",
+  "_comment": "Octail curated egg (plan §6.4). Based on games-steamcmd palworld/egg-palworld.yaml (pelican-eggs, MIT licence), converted to JSON. Console input goes through the egg's own in-container RCON client, as upstream (the RCON port stays inside the container). Octail adds the palworld tag, generic UDP idle sleep (off until staff enable it per server), install sandbox defaults and resource hints. SteamCMD is retried up to 3 times: its first run on a fresh install often fails with \"Missing configuration\". Octail also turns on Palworld's REST API (a published `REST_API_PORT`, written into `OptionSettings` before every start the same way the parser tool writes the other settings there) so the Players tab can list, kick, ban and unban over it; only Tentacle calls it, never the browser. The port is published like the server's other ports (Tentacle reaches the API through it), so the admin password that guards it must be 8–30 characters. The config parser is pinned to a release (PARSER_VERSION, v1.0.24) and checked against its SHA-256 (PARSER_SHA256 for another release) instead of the latest release unchecked; a missing server binary or parser fails the install, and a reinstall keeps PalWorldSettings.ini instead of replacing it with the defaults. Broadcasts (restart warnings, schedules) go through the console as `Broadcast` with underscores for spaces. SteamCMD exits 0 even when an install failed (Missing configuration), so its retry loop counts a run as done only on SteamCMD's \"Success! App\" line.",
   "meta": {
     "version": "PLCN_v3",
     "update_url": "https://raw.githubusercontent.com/sneakywrld/octail-eggs/main/steam/palworld.json"
@@ -84,7 +84,7 @@
     },
     {
       "name": "Admin Password",
-      "description": "If specified, players must provide this password (via the in-game chat or RCON) to gain access to\nadministrator commands on the server.",
+      "description": "If specified, players must provide this password (via the in-game chat or RCON) to gain access to\nadministrator commands on the server. It also guards the REST API (on the REST API port, which only the node itself can reach), so it needs at least 8 characters.",
       "env_variable": "ADMIN_PASSWORD",
       "default_value": "",
       "user_viewable": true,
@@ -92,7 +92,7 @@
       "rules": [
         "required",
         "alpha_dash",
-        "between:1,30"
+        "between:8,30"
       ],
       "sort": 4
     },
@@ -193,7 +193,7 @@
     },
     {
       "name": "REST API Port",
-      "description": "Set by Octail when the server is created (the port after the game port). Lets the Players tab list, kick, ban and unban over Palworld's REST API; the API itself is never reachable from outside the node.",
+      "description": "Set by Octail when the server is created (the port after the game port). Lets the Players tab list, kick, ban and unban over Palworld's REST API; the port is published on the node's 127.0.0.1 only (local_ports), so only the node reaches the API, and it answers only to the admin password.",
       "env_variable": "REST_API_PORT",
       "default_value": 8212,
       "user_viewable": true,
@@ -236,6 +236,7 @@
   ],
   "x_octail": {
     "category": "Palworld",
+    "pull_policy": "always",
     "features": {
       "sleep": {
         "mode": "udp"
@@ -251,6 +252,9 @@
       "port_vars": {
         "REST_API_PORT": "primary+1"
       },
+      "local_ports": [
+        "REST_API_PORT"
+      ],
       "players": "palworld",
       "broadcast_command": "Broadcast {message_nospace}"
     }

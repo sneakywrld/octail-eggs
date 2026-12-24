@@ -115,6 +115,7 @@
   ],
   "x_octail": {
     "category": "Starbound",
+    "pull_policy": "always",
     "features": {
       "steam_login": {
         "required": true

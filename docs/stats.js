@@ -2,8 +2,8 @@
 window.OCTAIL_STATS = {
   "schema": 1,
   "repo": "sneakywrld/octail-eggs",
-  "date": "2026-11-01",
-  "eggs": 158,
+  "date": "2026-12-24",
+  "eggs": 161,
   "categories": [
     {
       "folder": "minecraft",
@@ -89,8 +89,8 @@ window.OCTAIL_STATS = {
     {
       "folder": "standalone",
       "title": "Standalone games",
-      "eggs": 23,
-      "pass": 20,
+      "eggs": 26,
+      "pass": 23,
       "fail": 0,
       "blocked": 3,
       "untested": 0
@@ -124,14 +124,14 @@ window.OCTAIL_STATS = {
     }
   ],
   "tested": {
-    "pass": 143,
+    "pass": 146,
     "fail": 0,
     "blocked": 15,
     "untested": 0,
-    "runs": 143,
+    "runs": 146,
     "pass_rate": 100,
-    "coverage": 90.5,
-    "last_run": "2026-10-25"
+    "coverage": 90.7,
+    "last_run": "2026-12-24"
   },
   "images": [
     {
@@ -145,8 +145,8 @@ window.OCTAIL_STATS = {
       "image": "debian",
       "kind": "runtime",
       "ours": true,
-      "eggs": 29,
-      "pass": 26
+      "eggs": 30,
+      "pass": 27
     },
     {
       "image": "java_21",
@@ -156,18 +156,18 @@ window.OCTAIL_STATS = {
       "pass": 22
     },
     {
+      "image": "java_25",
+      "kind": "runtime",
+      "ours": true,
+      "eggs": 21,
+      "pass": 20
+    },
+    {
       "image": "source",
       "kind": "runtime",
       "ours": true,
       "eggs": 21,
       "pass": 21
-    },
-    {
-      "image": "java_25",
-      "kind": "runtime",
-      "ours": true,
-      "eggs": 20,
-      "pass": 19
     },
     {
       "image": "java_17",
@@ -205,6 +205,13 @@ window.OCTAIL_STATS = {
       "pass": 6
     },
     {
+      "image": "steamcmd_ubuntu",
+      "kind": "runtime",
+      "ours": true,
+      "eggs": 4,
+      "pass": 3
+    },
+    {
       "image": "wine_staging",
       "kind": "runtime",
       "ours": true,
@@ -219,11 +226,11 @@ window.OCTAIL_STATS = {
       "pass": 3
     },
     {
-      "image": "steamcmd_ubuntu",
+      "image": "nodejs_22",
       "kind": "runtime",
       "ours": true,
       "eggs": 3,
-      "pass": 2
+      "pass": 3
     },
     {
       "image": "alpine",
@@ -240,7 +247,7 @@ window.OCTAIL_STATS = {
       "pass": 2
     },
     {
-      "image": "nodejs_22",
+      "image": "nodejs_24",
       "kind": "runtime",
       "ours": true,
       "eggs": 2,
@@ -283,13 +290,6 @@ window.OCTAIL_STATS = {
     },
     {
       "image": "nodejs_20",
-      "kind": "runtime",
-      "ours": true,
-      "eggs": 1,
-      "pass": 1
-    },
-    {
-      "image": "nodejs_24",
       "kind": "runtime",
       "ours": true,
       "eggs": 1,
@@ -355,15 +355,15 @@ window.OCTAIL_STATS = {
       "image": "installer_debian",
       "kind": "installer",
       "ours": true,
-      "eggs": 132,
-      "pass": 118
+      "eggs": 134,
+      "pass": 120
     },
     {
       "image": "installer_alpine",
       "kind": "installer",
       "ours": true,
-      "eggs": 21,
-      "pass": 20
+      "eggs": 22,
+      "pass": 21
     },
     {
       "image": "installer_java_21",
@@ -396,798 +396,13 @@ window.OCTAIL_STATS = {
   ],
   "added": {
     "days": 30,
-    "since": "2026-10-02",
+    "since": "2026-11-24",
     "known": true,
     "eggs": [
       {
-        "name": "AssaultCube",
-        "path": "standalone/assaultcube.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Ballistic Overkill",
-        "path": "steam/ballistic-overkill.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Bun App",
-        "path": "apps/bun-app.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Chivalry: Medieval Warfare",
-        "path": "steam/chivalry-medieval-warfare.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Cuberite",
-        "path": "minecraft/cuberite.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Deno App",
-        "path": "apps/deno-app.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "ET: Legacy",
-        "path": "standalone/et-legacy.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "FOUNDRY",
-        "path": "steam/foundry.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Gate",
-        "path": "minecraft/gate.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Lavalink",
-        "path": "apps/lavalink.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "MariaDB",
-        "path": "apps/mariadb.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "NanoLimbo",
-        "path": "minecraft/nanolimbo.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Nightingale",
-        "path": "steam/nightingale.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "OpenRA",
-        "path": "standalone/openra.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Operation: Harsh Doorstop",
-        "path": "steam/operation-harsh-doorstop.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "PostgreSQL",
-        "path": "apps/postgresql.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Red-DiscordBot",
-        "path": "apps/red-discordbot.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "RuneScape: Dragonwilds",
-        "path": "steam/runescape-dragonwilds.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Smalland: Survive the Wilds",
-        "path": "steam/smalland.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "SuperTuxKart",
-        "path": "standalone/supertuxkart.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Teeworlds",
-        "path": "standalone/teeworlds.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "TES3MP (Morrowind multiplayer)",
-        "path": "standalone/tes3mp.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Unvanquished",
-        "path": "standalone/unvanquished.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Uptime Kuma",
-        "path": "apps/uptime-kuma.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Valkey (Redis-compatible)",
-        "path": "apps/valkey.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Vanilla Minecraft",
-        "path": "minecraft/vanilla.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "VEIN",
-        "path": "steam/vein.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Warfork",
-        "path": "steam/warfork.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Windrose",
-        "path": "steam/windrose.json",
-        "date": "2026-10-23"
-      },
-      {
-        "name": "Arclight",
-        "path": "minecraft/arclight.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Black Mesa: Deathmatch",
-        "path": "source/black-mesa.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Ground Branch",
-        "path": "steam/ground-branch.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Half-Life 2: Deathmatch",
-        "path": "source/half-life-2-deathmatch.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Hytale",
-        "path": "standalone/hytale.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Killing Floor",
-        "path": "steam/killing-floor.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Leaf",
-        "path": "minecraft/leaf.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Left 4 Dead",
-        "path": "source/left-4-dead.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Mohist",
-        "path": "minecraft/mohist.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Myth of Empires",
-        "path": "steam/myth-of-empires.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Natural Selection 2",
-        "path": "steam/natural-selection-2.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "OpenArena",
-        "path": "standalone/openarena.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "PixARK",
-        "path": "steam/pixark.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "PocketMine-MP",
-        "path": "minecraft/pocketmine.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "PowerNukkitX",
-        "path": "minecraft/powernukkitx.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Pufferfish",
-        "path": "minecraft/pufferfish.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Quake Live",
-        "path": "steam/quake-live.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Red Eclipse 2",
-        "path": "standalone/red-eclipse.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Rising World",
-        "path": "steam/rising-world.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Risk of Rain 2",
-        "path": "steam/risk-of-rain-2.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Squad 44",
-        "path": "steam/squad-44.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Team Fortress 2 Classified",
-        "path": "source/team-fortress-2-classified.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Unreal Tournament (1999)",
-        "path": "standalone/unreal-tournament-99.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Unreal Tournament 2004",
-        "path": "standalone/unreal-tournament-2004.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Urban Terror",
-        "path": "standalone/urban-terror.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Wurm Unlimited",
-        "path": "steam/wurm-unlimited.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "Zombie Panic! Source",
-        "path": "source/zombie-panic-source.json",
-        "date": "2026-10-13"
-      },
-      {
-        "name": "American Truck Simulator Dedicated Server",
-        "path": "steam/american-truck-simulator.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Arma 3",
-        "path": "steam/arma-3.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "ASKA",
-        "path": "steam/aska.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Assetto Corsa",
-        "path": "steam/assetto-corsa.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "BeamMP Server",
-        "path": "standalone/beammp.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "BungeeCord",
-        "path": "minecraft/bungeecord.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Counter-Strike 1.6",
-        "path": "goldsrc/counter-strike-16.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Counter-Strike: Condition Zero",
-        "path": "goldsrc/counter-strike-condition-zero.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Day of Defeat",
-        "path": "goldsrc/day-of-defeat.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Day of Infamy",
-        "path": "source/day-of-infamy.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "DayZ",
-        "path": "steam/dayz.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "DDraceNetwork (DDNet)",
-        "path": "standalone/ddnet.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Deathmatch Classic",
-        "path": "goldsrc/deathmatch-classic.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Empyrion - Galactic Survival",
-        "path": "steam/empyrion.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Fistful of Frags",
-        "path": "source/fistful-of-frags.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Folia",
-        "path": "minecraft/folia.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Geyser Standalone",
-        "path": "minecraft/geyser.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Go App",
-        "path": "apps/go-app.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Half-Life Deathmatch",
-        "path": "goldsrc/half-life-deathmatch.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Holdfast: Nations At War",
-        "path": "steam/holdfast.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Insurgency (2014)",
-        "path": "source/insurgency.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Java App (JAR)",
-        "path": "apps/java-jar.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Luanti",
-        "path": "standalone/luanti.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Mumble Server",
-        "path": "voice/mumble.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Night of the Dead",
-        "path": "steam/night-of-the-dead.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "No More Room in Hell",
-        "path": "source/no-more-room-in-hell.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Node.js App",
-        "path": "apps/nodejs-app.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "OpenRCT2",
-        "path": "standalone/openrct2.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Purpur",
-        "path": "minecraft/purpur.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Python App",
-        "path": "apps/python-app.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Quilt",
-        "path": "minecraft/quilt.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "SCP: Secret Laboratory",
-        "path": "steam/scp-secret-laboratory.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Space Station 14",
-        "path": "standalone/space-station-14.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Spigot",
-        "path": "minecraft/spigot.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "SpongeVanilla",
-        "path": "minecraft/sponge.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Starbound",
-        "path": "steam/starbound.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Stormworks: Build and Rescue",
-        "path": "steam/stormworks.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Sven Co-op",
-        "path": "goldsrc/sven-co-op.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Team Fortress Classic",
-        "path": "goldsrc/team-fortress-classic.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "TeamSpeak 3 Server",
-        "path": "voice/teamspeak.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Terraria TShock",
-        "path": "terraria/tshock.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "The Forest",
-        "path": "steam/the-forest.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "The Isle (Evrima)",
-        "path": "steam/the-isle.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "The Lord of the Rings: Return to Moria",
-        "path": "steam/return-to-moria.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Xonotic",
-        "path": "standalone/xonotic.json",
-        "date": "2026-10-12"
-      },
-      {
-        "name": "Abiotic Factor",
-        "path": "steam/abiotic-factor.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Astroneer",
-        "path": "steam/astroneer.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Conan Exiles Enhanced",
-        "path": "steam/conan-exiles.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Counter-Strike: Source",
-        "path": "source/counter-strike-source.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Craftopia",
-        "path": "steam/craftopia.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Day of Defeat: Source",
-        "path": "source/day-of-defeat-source.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Hurtworld",
-        "path": "steam/hurtworld.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Icarus",
-        "path": "steam/icarus.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Mindustry",
-        "path": "standalone/mindustry.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Necesse",
-        "path": "steam/necesse.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "OpenTTD",
-        "path": "standalone/openttd.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Pavlov VR",
-        "path": "steam/pavlov-vr.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Sons Of The Forest",
-        "path": "steam/sons-of-the-forest.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Soulmask",
-        "path": "steam/soulmask.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Space Engineers",
-        "path": "steam/space-engineers.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Stationeers",
-        "path": "steam/stationeers.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "The Front",
-        "path": "steam/the-front.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "Valheim",
-        "path": "valheim/valheim.json",
-        "date": "2026-10-09"
-      },
-      {
-        "name": "7 Days To Die",
-        "path": "steam/7-days-to-die.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "ARK: Survival Ascended",
-        "path": "ark/survival-ascended.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Ark: Survival Evolved",
-        "path": "ark/survival-evolved.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Arma Reforger",
-        "path": "steam/arma-reforger.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Avorion",
-        "path": "steam/avorion.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Barotrauma",
-        "path": "steam/barotrauma.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Core Keeper",
-        "path": "steam/core-keeper.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Counter-Strike 2",
-        "path": "source/counter-strike-2.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Don't Starve Together",
-        "path": "steam/dont-starve-together.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Eco",
-        "path": "steam/eco.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Enshrouded",
-        "path": "steam/enshrouded.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Euro Truck Simulator 2 Dedicated Server",
-        "path": "steam/euro-truck-simulator-2.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Factorio",
-        "path": "standalone/factorio.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Insurgency: Sandstorm",
-        "path": "steam/insurgency-sandstorm.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Killing Floor 2",
-        "path": "steam/killing-floor-2.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Left 4 Dead 2",
-        "path": "source/left-4-dead-2.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Mordhau",
-        "path": "steam/mordhau.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Palworld",
-        "path": "steam/palworld.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Project Zomboid",
-        "path": "steam/project-zomboid.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Squad",
-        "path": "steam/squad.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Team Fortress 2",
-        "path": "source/team-fortress-2.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Terraria Vanilla",
-        "path": "terraria/vanilla.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "tModloader",
-        "path": "terraria/tmodloader.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Unturned",
-        "path": "steam/unturned.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "V Rising BepInEx",
-        "path": "steam/v-rising.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Valheim BepINex",
-        "path": "valheim/bepinex.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Vintage Story",
-        "path": "standalone/vintage-story.json",
-        "date": "2026-10-08"
-      },
-      {
-        "name": "Fabric",
-        "path": "minecraft/fabric.json",
-        "date": "2026-10-07"
-      },
-      {
-        "name": "Forge",
-        "path": "minecraft/forge.json",
-        "date": "2026-10-07"
-      },
-      {
-        "name": "Garry's Mod",
-        "path": "source/garrysmod.json",
-        "date": "2026-10-07"
-      },
-      {
-        "name": "Generic SteamCMD game",
-        "path": "steamcmd/generic.json",
-        "date": "2026-10-07"
-      },
-      {
-        "name": "NeoForge",
-        "path": "minecraft/neoforge.json",
-        "date": "2026-10-07"
-      },
-      {
-        "name": "Rust",
-        "path": "rust/rust.json",
-        "date": "2026-10-07"
-      },
-      {
-        "name": "Satisfactory",
-        "path": "steam/satisfactory.json",
-        "date": "2026-10-07"
-      },
-      {
-        "name": "Source Engine Game (SRCDS)",
-        "path": "source/generic.json",
-        "date": "2026-10-07"
-      },
-      {
-        "name": "Vanilla Bedrock",
-        "path": "minecraft/bedrock.json",
-        "date": "2026-10-07"
-      },
-      {
-        "name": "Velocity",
-        "path": "minecraft/velocity.json",
-        "date": "2026-10-07"
-      },
-      {
-        "name": "Octail Test Game",
-        "path": "testing/test-game.json",
-        "date": "2026-10-06"
-      },
-      {
-        "name": "Paper",
-        "path": "minecraft/paper.json",
-        "date": "2026-10-06"
+        "name": "Meowgafactory",
+        "path": "standalone/meowgafactory.json",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -1263,6 +478,7 @@ window.OCTAIL_STATS = {
       "folder": "minecraft",
       "category": "Minecraft",
       "images": [
+        "java_25",
         "java_21",
         "java_17",
         "java_11",
@@ -1577,12 +793,13 @@ window.OCTAIL_STATS = {
       "installer": "installer_alpine",
       "tested": {
         "result": "pass",
-        "date": "2026-10-12",
+        "date": "2026-12-24",
         "image": "java_25",
-        "ready_s": 7,
-        "peak_mib": 155,
+        "ready_s": 8,
+        "peak_mib": 129,
         "limit_mib": 1024,
-        "node": "node1"
+        "disk_mib": 50,
+        "node": "wings-fr1"
       },
       "added": "2026-10-12"
     },
@@ -2120,6 +1337,24 @@ window.OCTAIL_STATS = {
         "node": "node1"
       },
       "added": "2026-10-12"
+    },
+    {
+      "name": "FiveM",
+      "path": "standalone/fivem.json",
+      "file": "fivem.json",
+      "folder": "standalone",
+      "category": "Standalone games",
+      "images": [
+        "debian"
+      ],
+      "installer": "installer_debian",
+      "tested": {
+        "result": "pass",
+        "date": "2026-12-04",
+        "image": "debian",
+        "node": "wings-fr1"
+      },
+      "added": "2026-11-16"
     },
     {
       "name": "Folia",
@@ -2692,6 +1927,29 @@ window.OCTAIL_STATS = {
         "node": "node1"
       },
       "added": "2026-10-23"
+    },
+    {
+      "name": "Meowgafactory",
+      "path": "standalone/meowgafactory.json",
+      "file": "meowgafactory.json",
+      "folder": "standalone",
+      "category": "Standalone games",
+      "images": [
+        "nodejs_22",
+        "nodejs_24"
+      ],
+      "installer": "installer_alpine",
+      "tested": {
+        "result": "pass",
+        "date": "2026-12-24",
+        "image": "nodejs_22",
+        "ready_s": 9,
+        "peak_mib": 842,
+        "limit_mib": 2048,
+        "disk_mib": 39,
+        "node": "wings-fr1"
+      },
+      "added": "2026-12-24"
     },
     {
       "name": "Mindustry",
@@ -3709,13 +2967,13 @@ window.OCTAIL_STATS = {
       "installer": "installer_java_25",
       "tested": {
         "result": "pass",
-        "date": "2026-10-24",
+        "date": "2026-12-24",
         "image": "java_25",
-        "ready_s": 19,
-        "peak_mib": 507,
-        "limit_mib": 4096,
-        "disk_mib": 83,
-        "node": "node1"
+        "ready_s": 18,
+        "peak_mib": 536,
+        "limit_mib": 2048,
+        "disk_mib": 180,
+        "node": "wings-fr1"
       },
       "added": "2026-10-12"
     },
@@ -4273,13 +3531,13 @@ window.OCTAIL_STATS = {
       "installer": "installer_debian",
       "tested": {
         "result": "pass",
-        "date": "2026-10-23",
+        "date": "2026-12-24",
         "image": "nodejs_22",
-        "ready_s": 23,
-        "peak_mib": 404,
+        "ready_s": 18,
+        "peak_mib": 405,
         "limit_mib": 512,
-        "disk_mib": 23,
-        "node": "node1"
+        "disk_mib": 374,
+        "node": "wings-fr1"
       },
       "added": "2026-10-23"
     },
@@ -4484,6 +3742,25 @@ window.OCTAIL_STATS = {
         "node": "node1"
       },
       "added": "2026-10-07"
+    },
+    {
+      "name": "Veloren",
+      "path": "standalone/veloren.json",
+      "file": "veloren.json",
+      "folder": "standalone",
+      "category": "Standalone games",
+      "images": [
+        "steamcmd_ubuntu"
+      ],
+      "installer": "installer_debian",
+      "tested": {
+        "result": "pass",
+        "date": "2026-12-04",
+        "image": "steamcmd_ubuntu",
+        "disk_mib": 563,
+        "node": "wings-fr1"
+      },
+      "added": "2026-11-16"
     },
     {
       "name": "Vintage Story",

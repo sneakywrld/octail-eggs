@@ -181,6 +181,7 @@
   ],
   "x_octail": {
     "category": "Natural Selection",
+    "pull_policy": "always",
     "features": {
       "fixed_ports": {
         "Steam query": "primary+1"

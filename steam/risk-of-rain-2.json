@@ -203,6 +203,7 @@
   ],
   "x_octail": {
     "category": "Risk of Rain 2",
+    "pull_policy": "always",
     "features": {
       "player_query": {
         "type": "a2s",

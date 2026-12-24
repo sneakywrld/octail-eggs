@@ -207,6 +207,7 @@
   ],
   "x_octail": {
     "category": "Arma",
+    "pull_policy": "always",
     "features": {
       "steam_login": {
         "required": true

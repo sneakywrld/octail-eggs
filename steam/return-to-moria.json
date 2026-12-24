@@ -184,6 +184,7 @@
   ],
   "x_octail": {
     "category": "Return to Moria",
+    "pull_policy": "always",
     "features": {
       "no_console_input": true,
       "ready": {

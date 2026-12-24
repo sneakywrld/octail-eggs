@@ -1,0 +1,237 @@
+{
+  "_comment": "Octail's own egg (no upstream file). Meowgafactory, a voxel factory and space sandbox: the install downloads the official launcher (meowgafactory.js), checked against the SHA-256 the network publishes in cdn.meowbyte.net/server/latest.json, and writes a first server.json from the variables (kept on a reinstall, with the world and mods). On every start the launcher downloads or updates the server (checked against the version's SHA256SUMS.txt) and runs it on the main port: TCP for the game and mod downloads, UDP on the same number for movement and the Steam query (A2S), which the Players tab reads. The launcher takes the port from SERVER_PORT and sets MALLOC_ARENA_MAX=2 on glibc. It reads console commands (help, who, kick, ban, say) and stops on 'stop', saving the world. The start is its 'listening on' line or the TCP port once bound.",
+  "meta": {
+    "version": "PLCN_v3",
+    "update_url": "https://raw.githubusercontent.com/sneakywrld/octail-eggs/main/standalone/meowgafactory.json"
+  },
+  "uuid": "1b83cd24-e191-4dc9-beae-52c3b7ebfef7",
+  "name": "Meowgafactory",
+  "author": "eggs@octail.net",
+  "description": "Meowgafactory: a voxel factory and space sandbox. Dedicated server through the official launcher, which installs, checks and updates the server by itself; pin a version to hold it. Players join from the in-game server list or by address.",
+  "tags": [
+    "meowgafactory",
+    "nodejs",
+    "sandbox"
+  ],
+  "features": [],
+  "docker_images": {
+    "Node.js 22": "ghcr.io/sneakywrld/octail-yolks:nodejs_22",
+    "Node.js 24": "ghcr.io/sneakywrld/octail-yolks:nodejs_24"
+  },
+  "file_denylist": [],
+  "startup_commands": {
+    "Default": "if [ ! -s meowgafactory.js ]; then echo \"[Octail] meowgafactory.js is missing: reinstall the server.\"; exit 1; fi; exec node meowgafactory.js ${PIN_VERSION:+--pin \"$PIN_VERSION\"} {{EXTRA_FLAGS}}"
+  },
+  "config": {
+    "files": {
+      "server.json": {
+        "parser": "json",
+        "find": {
+          "port": "{{server.build.default.port}}"
+        }
+      }
+    },
+    "startup": {
+      "done": [
+        "listening on :"
+      ]
+    },
+    "logs": {},
+    "stop": "stop"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\n# Meowgafactory installation script (Octail's own): the official launcher (meowgafactory.js), checked against the\n# SHA-256 the network publishes in server/latest.json. The launcher downloads the server itself on the first start\n# (checked against the version's SHA256SUMS.txt) and keeps it up to date. A first server.json is written from the\n# egg's variables; a reinstall replaces the launcher only, the world, server.json and mods stay. Failures exit 1.\n#\n# Server Files: /mnt/server\nset -euo pipefail\n\nCDN=\"https://cdn.meowbyte.net\"\ncd /mnt/server\n\nTMP=$(mktemp -d)\ntrap 'rm -rf \"$TMP\"' EXIT\necho \"Reading the current release from ${CDN}/server/latest.json\"\nif ! curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 -o \"$TMP/latest.json\" \"${CDN}/server/latest.json\"; then\n    echo \"Installation failed: ${CDN} couldn't be reached.\"\n    exit 1\nfi\nSUM=$(jq -r '.launcherSha256 // empty' \"$TMP/latest.json\")\nGAME=$(jq -r '.version // empty' \"$TMP/latest.json\")\nif ! [[ ${SUM} =~ ^[0-9a-f]{64}$ ]]; then\n    echo \"Installation failed: latest.json lists no launcher checksum.\"\n    exit 1\nfi\nif ! curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 -o \"$TMP/meowgafactory.js\" \"${CDN}/meowgafactory.js\"; then\n    echo \"Installation failed: the launcher couldn't be downloaded.\"\n    exit 1\nfi\nif ! echo \"${SUM}  $TMP/meowgafactory.js\" | sha256sum -c --quiet -; then\n    echo \"Installation failed: the launcher doesn't match the SHA-256 in latest.json.\"\n    exit 1\nfi\necho \"Launcher checksum OK.\"\nmv -f \"$TMP/meowgafactory.js\" meowgafactory.js\n\nif [ -f server.json ]; then\n    echo \"server.json already exists: kept as it is (change settings in the file manager).\"\nelse\n    SEED=\"${WORLD_SEED:-}\"\n    [ -n \"${SEED}\" ] || SEED=\"$(date +%s)\"\n    jq -n \\\n        --arg name \"${SERVER_NAME:-A Meowgafactory server}\" \\\n        --arg desc \"${SERVER_DESCRIPTION:-}\" \\\n        --argjson port \"${SERVER_PORT:-33333}\" \\\n        --argjson max \"${MAX_PLAYERS:-50}\" \\\n        --arg seed \"${SEED}\" \\\n        --arg mode \"${GAME_MODE:-survival}\" \\\n        --argjson online \"${ONLINE_MODE:-true}\" \\\n        --argjson listed \"${LISTED:-true}\" \\\n        --arg addr \"${PUBLIC_ADDRESS:-}\" \\\n        '{name: $name, description: $desc, port: $port, maxPlayers: $max, seed: $seed, gameMode: $mode,\n          onlineMode: $online, listed: $listed, publicAddress: $addr, admins: [],\n          settlers: { count: 6, humansPerSlot: 2 }}' > server.json\n    echo \"Wrote server.json (seed ${SEED}).\"\nfi\nmkdir -p mods\nif [ ! -s meowgafactory.js ]; then\n    echo \"Installation failed: meowgafactory.js is missing.\"\n    exit 1\nfi\n\n## install end\necho \"-----------------------------------------\"\necho \"Installation completed: Meowgafactory launcher (current server ${GAME:-unknown}).\"\necho \"The first start downloads the server (about 40 MB) and checks it.\"\necho \"-----------------------------------------\"\n",
+      "container": "ghcr.io/sneakywrld/octail-yolks:installer_alpine",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Server Name",
+      "description": "Shown in the in-game server list. Used for the first server.json only; later change it in server.json.",
+      "env_variable": "SERVER_NAME",
+      "default_value": "A Meowgafactory server",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "required",
+        "string",
+        "max:64"
+      ],
+      "sort": null
+    },
+    {
+      "name": "Description",
+      "description": "The line under the name in the server list (first server.json only).",
+      "env_variable": "SERVER_DESCRIPTION",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "nullable",
+        "string",
+        "max:200"
+      ],
+      "sort": null
+    },
+    {
+      "name": "Max Players",
+      "description": "People only; Settlers do not count (first server.json only). About 2 GB of memory suits 50 players.",
+      "env_variable": "MAX_PLAYERS",
+      "default_value": "50",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "required",
+        "integer",
+        "between:1,500"
+      ],
+      "sort": null
+    },
+    {
+      "name": "World Seed",
+      "description": "Empty: a random seed. A world folder remembers its seed (first server.json only).",
+      "env_variable": "WORLD_SEED",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "nullable",
+        "string",
+        "max:64"
+      ],
+      "sort": null
+    },
+    {
+      "name": "Game Mode",
+      "description": "survival or creative (first server.json only).",
+      "env_variable": "GAME_MODE",
+      "default_value": "survival",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "required",
+        "string",
+        "in:survival,creative"
+      ],
+      "sort": null
+    },
+    {
+      "name": "Online Mode",
+      "description": "true: players sign in with a Meowgafactory account (recommended). false: LAN or offline, names are not checked (first server.json only).",
+      "env_variable": "ONLINE_MODE",
+      "default_value": "true",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "required",
+        "string",
+        "in:true,false"
+      ],
+      "sort": null
+    },
+    {
+      "name": "Listed",
+      "description": "Show the server in the public server list; online mode only (first server.json only).",
+      "env_variable": "LISTED",
+      "default_value": "true",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "required",
+        "string",
+        "in:true,false"
+      ],
+      "sort": null
+    },
+    {
+      "name": "Public Address",
+      "description": "The address players should use if it differs from what the list sees, such as play.example.com:33333 (first server.json only).",
+      "env_variable": "PUBLIC_ADDRESS",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "nullable",
+        "string",
+        "max:128"
+      ],
+      "sort": null
+    },
+    {
+      "name": "Host Key",
+      "description": "Your host key from meowbyte.net/#/hosting, needed to host for others while hosting is invite-only. Read on every start; never shown again after saving.",
+      "env_variable": "MEOWGAFACTORY_HOST_KEY",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "nullable",
+        "string",
+        "regex:/^(mfh_[A-Za-z0-9_-]{43})?$/"
+      ],
+      "sort": null
+    },
+    {
+      "name": "Pin Version",
+      "description": "Run exactly this server version with no updates, such as 0.28.9. Empty: always the newest.",
+      "env_variable": "PIN_VERSION",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "nullable",
+        "string",
+        "regex:/^([0-9]+\\.[0-9]+\\.[0-9]+)?$/"
+      ],
+      "sort": null
+    },
+    {
+      "name": "Extra Flags",
+      "description": "More launcher or server options, such as --no-update.",
+      "env_variable": "EXTRA_FLAGS",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "nullable",
+        "string",
+        "max:256"
+      ],
+      "sort": null
+    }
+  ],
+  "x_octail": {
+    "category": "Meowgafactory",
+    "pull_policy": "always",
+    "features": {
+      "ready": {
+        "port": "primary",
+        "proto": "tcp"
+      },
+      "player_query": "a2s",
+      "players": {
+        "list": "a2s",
+        "kick": "kick {name} {reason}",
+        "ban": "ban {name} perm {reason}",
+        "unban": "unban {name}",
+        "message": "msg {name} {message}",
+        "broadcast": "say {message}"
+      },
+      "install_sandbox": {
+        "network": "internet",
+        "timeout_s": 600
+      },
+      "resources": {
+        "memory_mb": 4096,
+        "disk_mb": 5120
+      }
+    },
+    "variables": {
+      "MEOWGAFACTORY_HOST_KEY": {
+        "secret": true
+      }
+    }
+  }
+}

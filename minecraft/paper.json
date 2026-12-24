@@ -129,7 +129,7 @@
     {
       "sort": 5,
       "name": "User Agent",
-      "description": "Required to use the paper fill API.\nSee https://docs.papermc.io/misc/downloads-service/",
+      "description": "Required by PaperMC's download service. Leave it empty: the panel fills it in (Admin → Settings → Servers → User-Agent for PaperMC downloads, by default Octail with its version and the panel URL).\nSee https://docs.papermc.io/misc/downloads-service/",
       "env_variable": "USER_AGENT",
       "default_value": "",
       "user_viewable": false,

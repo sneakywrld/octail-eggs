@@ -240,6 +240,7 @@
   ],
   "x_octail": {
     "category": "PixARK",
+    "pull_policy": "always",
     "features": {
       "no_console_input": true,
       "rcon": {

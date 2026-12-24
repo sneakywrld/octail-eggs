@@ -26,7 +26,7 @@
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/bash\n# Vanilla Installation Script (pelican-eggs, changed for Octail: downloads over HTTPS from terraria.org, every step\n# checked, failures exit non-zero; Re-Logic publishes no checksum for the server zip)\n#\n# Server Files: /mnt/server\nset -euo pipefail\n## install packages to get version and download links\napt-get update -qq\napt-get install -y -qq curl unzip jq ca-certificates > /dev/null\n\nmkdir -p /mnt/server/\ncd /mnt/server/\n\nVERSION=\"${TERRARIA_VERSION:-latest}\"\nif [ \"$VERSION\" = \"latest\" ]; then\n    ## terraria.org lists the current server zip (terraria-server-<number>.zip)\n    FILE=$(curl -fsSL https://terraria.org/api/get/dedicated-servers-names | jq -r '.[0] // empty' || true)\nelse\n    ## 1.4.4.9 or 1449 → terraria-server-1449.zip\n    FILE=\"terraria-server-$(echo \"$VERSION\" | tr -d '.').zip\"\nfi\nif ! echo \"$FILE\" | grep -Eq '^terraria-server-[0-9]+\\.zip$'; then\n    echo \"Installation failed: the Terraria server version couldn't be read from terraria.org.\"\n    exit 1\nfi\nDOWNLOAD_LINK=\"https://terraria.org/api/download/pc-dedicated-server/${FILE}\"\nNUMBER=$(echo \"$FILE\" | grep -Eo '[0-9]+')\n\necho \"Downloading ${DOWNLOAD_LINK}\"\nif ! curl -fsSL --retry 3 -o \"/mnt/server/${FILE}\" \"$DOWNLOAD_LINK\"; then\n    rm -f \"/mnt/server/${FILE}\"\n    echo \"Installation failed: terraria.org has no ${FILE} (check the version: https://terraria.wiki.gg/wiki/Server#Downloads).\"\n    exit 1\nfi\n\necho \"Unpacking server files\"\nrm -rf \"/mnt/server/${NUMBER}\"\nif ! unzip -q -o \"/mnt/server/${FILE}\" \"${NUMBER}/Linux/*\" -d /mnt/server; then\n    rm -rf \"/mnt/server/${FILE}\" \"/mnt/server/${NUMBER}\"\n    echo \"Installation failed: ${FILE} has no Linux server.\"\n    exit 1\nfi\ncp -R \"/mnt/server/${NUMBER}/Linux/.\" /mnt/server/\nrm -rf \"/mnt/server/${NUMBER}\" \"/mnt/server/${FILE}\"\nif [ ! -f /mnt/server/TerrariaServer.bin.x86_64 ]; then\n    echo \"Installation failed: TerrariaServer.bin.x86_64 is missing after unpacking ${FILE}.\"\n    exit 1\nfi\nchmod +x TerrariaServer.bin.x86_64\n\n## Octail sets the world, port, players, MOTD, seed and password in it before every start\necho \"Generating config file\"\ncat <<EOF > serverconfig.txt\nworldpath=/home/container/saves/Worlds\nworldname=default\nworld=/home/container/saves/Worlds/default.wld\ndifficulty=3\nautocreate=1\nport=7777\nmaxplayers=8\nEOF\n\nmkdir -p /mnt/server/saves/Worlds\n\n## install end\necho \"-----------------------------------------\"\necho \"Installation completed: Terraria server ${NUMBER}.\"\necho \"-----------------------------------------\"\n",
+      "script": "#!/bin/bash\n# Vanilla Installation Script (pelican-eggs, changed for Octail: downloads over HTTPS from terraria.org, every step\n# checked, failures exit non-zero; Re-Logic publishes no checksum for the server zip)\n#\n# Server Files: /mnt/server\nset -euo pipefail\n## install packages to get version and download links\n## Octail: the install image has these; the package mirrors are only needed when one is missing\nif ! dpkg -s curl unzip jq ca-certificates > /dev/null 2>&1; then\n    apt-get update -qq\n    apt-get install -y -qq curl unzip jq ca-certificates > /dev/null\nfi\n\nmkdir -p /mnt/server/\ncd /mnt/server/\n\nVERSION=\"${TERRARIA_VERSION:-latest}\"\nif [ \"$VERSION\" = \"latest\" ]; then\n    ## terraria.org lists the current server zip (terraria-server-<number>.zip)\n    FILE=$(curl -fsSL https://terraria.org/api/get/dedicated-servers-names | jq -r '.[0] // empty' || true)\nelse\n    ## 1.4.4.9 or 1449 → terraria-server-1449.zip\n    FILE=\"terraria-server-$(echo \"$VERSION\" | tr -d '.').zip\"\nfi\nif ! echo \"$FILE\" | grep -Eq '^terraria-server-[0-9]+\\.zip$'; then\n    echo \"Installation failed: the Terraria server version couldn't be read from terraria.org.\"\n    exit 1\nfi\nDOWNLOAD_LINK=\"https://terraria.org/api/download/pc-dedicated-server/${FILE}\"\nNUMBER=$(echo \"$FILE\" | grep -Eo '[0-9]+')\n\necho \"Downloading ${DOWNLOAD_LINK}\"\nif ! curl -fsSL --retry 3 -o \"/mnt/server/${FILE}\" \"$DOWNLOAD_LINK\"; then\n    rm -f \"/mnt/server/${FILE}\"\n    echo \"Installation failed: terraria.org has no ${FILE} (check the version: https://terraria.wiki.gg/wiki/Server#Downloads).\"\n    exit 1\nfi\n\necho \"Unpacking server files\"\nrm -rf \"/mnt/server/${NUMBER}\"\nif ! unzip -q -o \"/mnt/server/${FILE}\" \"${NUMBER}/Linux/*\" -d /mnt/server; then\n    rm -rf \"/mnt/server/${FILE}\" \"/mnt/server/${NUMBER}\"\n    echo \"Installation failed: ${FILE} has no Linux server.\"\n    exit 1\nfi\ncp -R \"/mnt/server/${NUMBER}/Linux/.\" /mnt/server/\nrm -rf \"/mnt/server/${NUMBER}\" \"/mnt/server/${FILE}\"\nif [ ! -f /mnt/server/TerrariaServer.bin.x86_64 ]; then\n    echo \"Installation failed: TerrariaServer.bin.x86_64 is missing after unpacking ${FILE}.\"\n    exit 1\nfi\nchmod +x TerrariaServer.bin.x86_64\n\n## Octail sets the world, port, players, MOTD, seed and password in it before every start\necho \"Generating config file\"\ncat <<EOF > serverconfig.txt\nworldpath=/home/container/saves/Worlds\nworldname=default\nworld=/home/container/saves/Worlds/default.wld\ndifficulty=3\nautocreate=1\nport=7777\nmaxplayers=8\nEOF\n\nmkdir -p /mnt/server/saves/Worlds\n\n## install end\necho \"-----------------------------------------\"\necho \"Installation completed: Terraria server ${NUMBER}.\"\necho \"-----------------------------------------\"\n",
       "container": "ghcr.io/sneakywrld/octail-yolks:installer_debian",
       "entrypoint": "bash"
     }
@@ -50,7 +50,7 @@
       "default_value": "world",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "required|string|max:20",
+      "rules": "required|string|max:20|regex:/^[^\\/\\\\\"\\r\\n]*$/",
       "sort": null,
       "field_type": "text"
     },
@@ -94,7 +94,7 @@
       "default_value": "Welcome!",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "required|string|max:128",
+      "rules": "required|string|max:128|regex:/^[^\\r\\n]*$/",
       "sort": null,
       "field_type": "text"
     },
@@ -105,7 +105,7 @@
       "default_value": "",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "nullable|string|max:20",
+      "rules": "nullable|string|max:20|regex:/^[^\\r\\n]*$/",
       "sort": null,
       "field_type": "text"
     },
@@ -116,7 +116,7 @@
       "default_value": "",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "nullable|string",
+      "rules": "nullable|string|regex:/^[^\\r\\n]*$/",
       "sort": null,
       "field_type": "text"
     },
@@ -134,6 +134,7 @@
   ],
   "x_octail": {
     "category": "Terraria",
+    "pull_policy": "always",
     "features": {
       "sleep": {
         "mode": "tcp"

@@ -2,7 +2,7 @@
 
 # Standalone games
 
-Games downloaded from their own sites: 23 eggs.
+Games downloaded from their own sites: 26 eggs.
 Back to [all eggs](../README.md#standalone-games).
 
 | Game | Egg | Runtime images | Extra ports | Tested | Notes |
@@ -12,8 +12,10 @@ Back to [all eggs](../README.md#standalone-games).
 | DDraceNetwork (DDNet) | [ddnet.json](ddnet.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-12](../TESTED.md#standalone-ddnet) | start detected by port |
 | ET: Legacy | [et-legacy.json](et-legacy.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-23](../TESTED.md#standalone-et-legacy) | start detected by port |
 | Factorio | [factorio.json](factorio.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | RCON_PORT +1 | [✓ 2026-10-24](../TESTED.md#standalone-factorio) | RCON (factorio), Players tab, sleep (udp) |
+| FiveM | [fivem.json](fivem.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | TXADMIN_PORT +1 | [✓ 2026-12-04](../TESTED.md#standalone-fivem) | start detected by port |
 | Hytale | [hytale.json](hytale.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | – | [—](../TESTED.md#standalone-hytale) | start detected by port |
 | Luanti | [luanti.json](luanti.json) | [`alpine`](https://github.com/sneakywrld/octail-yolks#alpine) | – | [✓ 2026-10-12](../TESTED.md#standalone-luanti) | no console input, start detected by port |
+| Meowgafactory | [meowgafactory.json](meowgafactory.json) | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) [`nodejs_24`](https://github.com/sneakywrld/octail-yolks#nodejs_24) | – | [✓ 2026-12-24](../TESTED.md#standalone-meowgafactory) | Players tab, start detected by port |
 | Mindustry | [mindustry.json](mindustry.json) | [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) | – | [✓ 2026-10-12](../TESTED.md#standalone-mindustry) | sleep (tcp) |
 | OpenArena | [openarena.json](openarena.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-13](../TESTED.md#standalone-openarena) | start detected by port |
 | OpenRA | [openra.json](openra.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-23](../TESTED.md#standalone-openra) | no console input, start detected by port |
@@ -28,6 +30,7 @@ Back to [all eggs](../README.md#standalone-games).
 | Unreal Tournament (1999) | [unreal-tournament-99.json](unreal-tournament-99.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | WEB_ADMIN_PORT +2, Unreal query +1 | [✓ 2026-10-16](../TESTED.md#standalone-unreal-tournament-99) | no console input, start detected by port |
 | Unvanquished | [unvanquished.json](unvanquished.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-24](../TESTED.md#standalone-unvanquished) | start detected by port |
 | Urban Terror | [urban-terror.json](urban-terror.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-13](../TESTED.md#standalone-urban-terror) | start detected by port |
+| Veloren | [veloren.json](veloren.json) | [`steamcmd_ubuntu`](https://github.com/sneakywrld/octail-yolks#steamcmd_ubuntu) | – | [✓ 2026-12-04](../TESTED.md#standalone-veloren) | start detected by port |
 | Vintage Story | [vintage-story.json](vintage-story.json) | [`dotnet_10`](https://github.com/sneakywrld/octail-yolks#dotnet_10) [`dotnet_8`](https://github.com/sneakywrld/octail-yolks#dotnet_8) | – | [✓ 2026-10-12](../TESTED.md#standalone-vintage-story) | sleep (tcp) |
 | Xonotic | [xonotic.json](xonotic.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-12](../TESTED.md#standalone-xonotic) | start detected by port |
 

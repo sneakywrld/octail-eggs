@@ -130,7 +130,8 @@
       "rules": [
         "nullable",
         "string",
-        "max:64"
+        "max:64",
+        "regex:/^[\\w.-]*$/"
       ]
     },
     {
@@ -149,6 +150,7 @@
   ],
   "x_octail": {
     "category": "Project Zomboid",
+    "pull_policy": "always",
     "features": {
       "player_query": "a2s",
       "port_vars": {

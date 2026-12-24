@@ -197,6 +197,7 @@
   ],
   "x_octail": {
     "category": "Wurm Unlimited",
+    "pull_policy": "always",
     "features": {
       "player_query": {
         "type": "a2s",

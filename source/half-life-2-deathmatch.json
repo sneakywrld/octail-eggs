@@ -146,6 +146,7 @@
   ],
   "x_octail": {
     "category": "Half-Life",
+    "pull_policy": "always",
     "features": {
       "players": "source",
       "player_query": "a2s",

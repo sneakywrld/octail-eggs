@@ -129,6 +129,7 @@
   ],
   "x_octail": {
     "category": "Sven Co-op",
+    "pull_policy": "always",
     "features": {
       "players": {
         "list": "a2s",

@@ -176,6 +176,7 @@
   ],
   "x_octail": {
     "category": "Killing Floor",
+    "pull_policy": "always",
     "features": {
       "steam_login": {
         "required": true

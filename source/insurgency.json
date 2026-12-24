@@ -160,6 +160,7 @@
   ],
   "x_octail": {
     "category": "Insurgency (2014)",
+    "pull_policy": "always",
     "features": {
       "players": "source",
       "player_query": "a2s",

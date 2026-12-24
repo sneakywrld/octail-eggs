@@ -105,43 +105,224 @@ function regexComplete(rule) {
   return new RegExp(`^\\${d}[\\s\\S]*\\${d}[a-zA-Z]*$`).test(body);
 }
 
-/** A PHP-delimited pattern (`/…/i`) as a JS RegExp, or null when it doesn't compile. */
+// PHP (PCRE) patterns, also what egg-rules.js runs: one converter, so the import checks see what runs.
+
+const POSIX_CLASSES = {
+  alnum: 'a-zA-Z0-9',
+  alpha: 'a-zA-Z',
+  blank: ' \\t',
+  digit: '0-9',
+  lower: 'a-z',
+  space: '\\s',
+  upper: 'A-Z',
+  word: '\\w',
+  xdigit: '0-9a-fA-F',
+};
+
+/**
+ * The PCRE-only syntax JS would silently read as something else: `\A`, `\z`, `\Z`, `[[:alpha:]]`,
+ * and with the `x` flag the layout whitespace and `#` comments.
+ */
+function translate(body, extended) {
+  let out = '';
+  let inClass = false;
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (c === '\\') {
+      const next = body[i + 1] ?? '';
+      if (!inClass && next === 'A') out += '(?<![\\s\\S])';
+      else if (!inClass && next === 'z') out += '(?![\\s\\S])';
+      else if (!inClass && next === 'Z') out += '(?=\\n?(?![\\s\\S]))';
+      else out += c + next;
+      i++;
+    } else if (inClass) {
+      const posix = c === '[' ? /^\[:([a-z]+):\]/.exec(body.slice(i, i + 12)) : null;
+      if (posix && Object.hasOwn(POSIX_CLASSES, posix[1])) {
+        out += POSIX_CLASSES[posix[1]];
+        i += posix[0].length - 1;
+      } else {
+        out += c;
+        if (c === ']') inClass = false;
+      }
+    } else if (c === '[') {
+      // A "]" right after "[" or "[^" is a literal in PCRE.
+      const open = /^\[\^?\]?/.exec(body.slice(i, i + 3))[0];
+      out += open.replace(/\]$/, '\\]');
+      i += open.length - 1;
+      inClass = true;
+    } else if (extended && /\s/.test(c)) {
+      continue;
+    } else if (extended && c === '#') {
+      while (i < body.length && body[i] !== '\n') i++;
+    } else out += c;
+  }
+  return out;
+}
+
+/**
+ * A PHP-delimited pattern (`/…/i`) as a JS RegExp, or null when it can't be read. `U` (ungreedy) and
+ * `D` don't change whether a value matches; `A` anchors the start. Other flags are not supported.
+ */
 export function phpRegex(pattern) {
-  const d = String(pattern ?? '')[0];
-  const end = String(pattern).lastIndexOf(d);
-  if (!d || /[a-zA-Z0-9\\\s]/.test(d) || end <= 0) return null;
-  const flags = pattern
-    .slice(end + 1)
-    .split('')
-    .filter((f) => 'imsu'.includes(f))
-    .join('');
+  const text = String(pattern ?? '');
+  const delimiter = text[0];
+  const end = text.lastIndexOf(delimiter);
+  if (!delimiter || /[a-zA-Z0-9\\\s]/.test(delimiter) || end <= 0) return null;
+  const given = text.slice(end + 1);
+  if (!/^[imsuxADU]*$/.test(given)) return null;
+  const flags = [...new Set([...given].filter((f) => 'imsu'.includes(f)))].join('');
+  let body = translate(text.slice(1, end), given.includes('x'));
+  if (given.includes('A')) body = `^(?:${body})`;
   try {
-    return new RegExp(pattern.slice(1, end), flags);
+    return new RegExp(body, flags);
   } catch {
     return null;
   }
 }
 
-// --- catastrophic-backtracking (ReDoS) shapes (SEC-B3) -------------------------------------------------------------
+// --- catastrophic-backtracking (ReDoS) shapes (SEC-B3, SA-10) ----------------------------------------------------------
 //
-// A nested quantifier: a group whose entire body is one quantified atom ("a+", ".*", "\d+", "[a-z]*", …) and nothing
-// else, itself quantified again ("(a+)+", "(.*)*", …). That shape lets the engine re-partition the same input between
-// the inner and outer repeat in exponentially many ways, so a crafted egg `regex:`/`not_regex:` rule with it is a
-// ReDoS against the panel process once a customer's startup-variable value (up to 4096 chars) is tested against it.
-// This is a static, single-level shape check (no `safe-regex`-style dependency exists in this codebase and none is
-// added for this): it catches the classic forms the audit names without flagging ordinary "(sep atom)*" patterns
-// (e.g. "(-\S+(\s+-\S+)*)?", used by a shipped egg), whose inner group always consumes at least one character that
-// the outer repeat can't also claim, so it can't backtrack exponentially.
-const GROUP_THEN_QUANTIFIER = /\((?:\?:)?([^()]*)\)([+*])/g;
-const SINGLE_QUANTIFIED_ATOM = /^(?:\\.|\[(?:\\.|[^\]\\])*\]|\.|[^+*?{}()|^$\\])[+*]$/;
+// A group that is repeated (`+`, `*`, `{n}`, `{n,}`, `{n,m}`) and itself holds a quantifier or an alternation, at any
+// depth: "(a+)+", "(a|aa)*", "(.*a){20}", "(\w+\s?)+". That lets the engine split the same input between the inner
+// and outer repeat in exponentially many ways, so such a crafted egg `regex:`/`not_regex:` rule would be a ReDoS
+// against the panel once a customer's startup-variable value is tested against it. A single linear scan of the
+// pattern (no dependency). Groups repeated at most once ("(-\S+)?", "(a|b)") stay valid; checkRules also caps the
+// tested value length (256, egg-rules.js) so a shape this check does not know stays cheap.
 
-/** True when `source` (a RegExp's `.source`, or any pattern body) has a nested-quantifier ReDoS shape. */
+const BRACE_QUANTIFIER = /^\{\d+(?:,\d*)?\}$/;
+
+/** The atoms (literal, escape, class, dot) of a group body, with their quantifier and nesting depth. */
+function bodyAtoms(body) {
+  const atoms = [];
+  let depth = 0;
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    let text;
+    if (c === '\\') text = body.slice(i, i + 2);
+    else if (c === '[') {
+      let j = i + 1;
+      for (; j < body.length && body[j] !== ']'; j++) if (body[j] === '\\') j++;
+      text = body.slice(i, j + 1);
+    } else if (c === '(') {
+      depth++;
+      if (body[i + 1] === '?')
+        i += /^\?(?:<[=!]|<[A-Za-z_]\w*>|[:=!])/.exec(body.slice(i + 1, i + 40))?.[0].length ?? 0;
+      continue;
+    } else if (c === ')') {
+      depth--;
+      atoms.push({ text: null, depth, quant: '' });
+      i = quantEnd(body, i + 1, atoms.at(-1)) - 1;
+      continue;
+    } else if ('|^$'.includes(c)) continue;
+    else text = c;
+    i += text.length - 1;
+    const atom = { text, depth, quant: '' };
+    atoms.push(atom);
+    i = quantEnd(body, i + 1, atom) - 1;
+  }
+  return atoms;
+}
+
+function quantEnd(body, at, atom) {
+  const m = /^(?:[+*?]|\{\d+(?:,\d*)?\})\??/.exec(body.slice(at, at + 28));
+  if (m) atom.quant = m[0];
+  return at + (m ? m[0].length : 0);
+}
+
+const charsOf = (atom) => {
+  try {
+    const re = new RegExp(`^(?:${atom})$`, 'i');
+    const out = [];
+    for (let c = 0; c < 1024; c++) if (re.test(String.fromCharCode(c))) out.push(String.fromCharCode(c));
+    return out;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Whether a repeated group (body without alternation) restarts at a character no other atom in it can produce, so
+ * the engine cannot re-split the input between iterations: "(,[0-9]+)*", "(;[a-z]+(\/[a-z]+)*)*", "(\s+-\S+)*".
+ * Its first atom must be a literal/escape/class, disjoint from every other atom; a quantified first atom needs a
+ * mandatory plain last atom (so "(\d+\.?)+" and "(a+b*)+" stay rejected).
+ */
+function delimitedRepeat(body, hasAlt) {
+  if (hasAlt) return false;
+  const atoms = bodyAtoms(body);
+  const first = atoms[0];
+  if (!first || first.text === null || first.depth !== 0 || first.text === '.') return false;
+  if (first.quant && !/^(?:\+|\{[1-9]\d*(?:,\d*)?\})\??$/.test(first.quant)) return false;
+  const set = charsOf(first.text);
+  if (!set || !set.length) return false;
+  for (const atom of atoms.slice(1)) {
+    if (atom.text === null) continue;
+    const re = (() => {
+      try {
+        return new RegExp(`^(?:${atom.text})$`, 'i');
+      } catch {
+        return null;
+      }
+    })();
+    if (!re || set.some((ch) => re.test(ch))) return false;
+  }
+  if (first.quant) {
+    const last = atoms.at(-1);
+    if (
+      atoms.length < 2 ||
+      last.text === null ||
+      last.depth !== 0 ||
+      !/^(?:(?:\+|\{[1-9]\d*(?:,\d*)?\})\??)?$/.test(last.quant)
+    )
+      return false;
+  }
+  return true;
+}
+
+/** True when `source` (a RegExp's `.source`, or any pattern body) has a nested-quantifier / alternation ReDoS shape. */
 export function hasCatastrophicBacktracking(source) {
-  const str2 = String(source ?? '');
-  GROUP_THEN_QUANTIFIER.lastIndex = 0;
-  let m;
-  while ((m = GROUP_THEN_QUANTIFIER.exec(str2))) {
-    if (SINGLE_QUANTIFIED_ATOM.test(m[1])) return true;
+  const src = String(source ?? '');
+  const stack = [{ quant: false, alt: false, start: 0 }];
+  const top = () => stack[stack.length - 1];
+  const brace = (i) => {
+    const end = src.indexOf('}', i);
+    return end !== -1 && end - i < 24 && BRACE_QUANTIFIER.test(src.slice(i, end + 1)) ? end : -1;
+  };
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (c === '\\') i++;
+    else if (c === '[') {
+      for (i++; i < src.length && src[i] !== ']'; i++) if (src[i] === '\\') i++;
+    } else if (c === '(') {
+      if (src[i + 1] === '?') {
+        const prefix = /^\?(?:<[=!]|<[A-Za-z_]\w*>|[:=!])/.exec(src.slice(i + 1, i + 40));
+        if (prefix) i += prefix[0].length;
+      }
+      stack.push({ quant: false, alt: false, start: i + 1 });
+    } else if (c === '|') top().alt = true;
+    else if (c === '+' || c === '*' || c === '?') top().quant = true;
+    else if (c === '{') {
+      const end = brace(i);
+      if (end !== -1) {
+        top().quant = true;
+        i = end;
+      }
+    } else if (c === ')' && stack.length > 1) {
+      const g = stack.pop();
+      const q = src[i + 1];
+      let repeated = q === '+' || q === '*';
+      let quantified = repeated || q === '?';
+      if (q === '{') {
+        const end = brace(i + 1);
+        if (end !== -1) {
+          quantified = true;
+          repeated = !/^\{(?:0|1|0,1|1,1)\}$/.test(src.slice(i + 1, end + 1));
+        }
+      }
+      if (repeated && (g.quant || g.alt) && !delimitedRepeat(src.slice(g.start, i), g.alt)) return true;
+      const parent = top();
+      parent.quant ||= g.quant || quantified;
+      parent.alt ||= g.alt;
+    }
   }
   return false;
 }
@@ -272,6 +453,25 @@ export function fixedPortSpecs(features) {
   return { ports, invalid };
 }
 
+/**
+ * The egg's node-local ports (`local_ports`): a list of `port_vars` variables whose port Tentacle publishes on
+ * 127.0.0.1 only, for admin APIs only the node itself talks to (Palworld's and TShock's REST APIs). Returns
+ * `{ names, invalid }`: the usable names (each a `port_vars` variable, once) and the problems as messages.
+ */
+export function localPortVars(features) {
+  const names = [];
+  const invalid = [];
+  const raw = features?.local_ports;
+  if (raw === undefined || raw === null || raw === false) return { names, invalid };
+  if (!Array.isArray(raw)) return { names, invalid: ['features.local_ports must be a list of port_vars variables'] };
+  for (const name of raw) {
+    if (typeof name !== 'string' || !isObj(features.port_vars) || !Object.hasOwn(features.port_vars, name))
+      invalid.push(`local_ports: ${JSON.stringify(name)} is not a port_vars variable; it stays public`);
+    else if (!names.includes(name)) names.push(name);
+  }
+  return { names, invalid };
+}
+
 /** Protocols an egg's port readiness can wait for. */
 export const READY_PROTOS = Object.freeze(['udp', 'tcp', 'any']);
 
@@ -339,6 +539,39 @@ export function installSandboxProblems(s) {
   )
     p.push(`install_sandbox.cap_add must be a list of ${INSTALL_EXTRA_CAPS.join(', ')}`);
   return p;
+}
+
+/**
+ * The egg features an install review covers besides the script, image and entrypoint: `install_sandbox` (an
+ * override can open the network, drop the time limit with `timeout_s: 0` or add capabilities) and `steam_login`
+ * (hands the Steam account's login to the egg's scripts). A canonical string (keys sorted), or null when the egg
+ * uses neither (the node's defaults, no Steam login), so eggs reviewed before this was tracked stay reviewed as
+ * long as they use the defaults. An override the node would ignore (a problem in it) counts as none.
+ * `features`: the egg's features object, or its JSON text.
+ */
+export function installReviewFeatures(features) {
+  let f = features;
+  if (typeof f === 'string') {
+    try {
+      f = JSON.parse(f);
+    } catch {
+      f = null;
+    }
+  }
+  if (!isObj(f)) return null;
+  const sandbox =
+    isObj(f.install_sandbox) && !installSandboxProblems(f.install_sandbox).length ? f.install_sandbox : null;
+  const steam = steamLogin(f);
+  if (!sandbox && !steam) return null;
+  const sorted = (o) =>
+    o
+      ? Object.fromEntries(
+          Object.keys(o)
+            .sort()
+            .map((k) => [k, o[k]]),
+        )
+      : null;
+  return JSON.stringify({ install_sandbox: sorted(sandbox), steam_login: steam });
 }
 
 // --- Steam Workshop ------------------------------------------------------------------------------------------------
@@ -517,6 +750,22 @@ export function generatedSecretVariables(features) {
 }
 
 /**
+ * Env vars that get their own random password when a server is created (or changes to the egg) and nobody typed one:
+ * `generated_passwords`, for a join or admin password players and owners need to read and may change (Valheim's
+ * server password). Unlike generatedSecretVariables these stay ordinary variables: shown, editable, copied by a
+ * clone for the same owner, synced from config files; only their starting value is per server instead of the egg's
+ * default. A name that is also a port variable or a generated secret is left out (those win).
+ */
+export function generatedPasswordVariables(features) {
+  const list = Array.isArray(features?.generated_passwords)
+    ? features.generated_passwords.filter((v) => typeof v === 'string' && v)
+    : [];
+  const ports = isObj(features?.port_vars) ? Object.keys(features.port_vars) : [];
+  const taken = new Set([...ports, ...generatedSecretVariables(features)]);
+  return [...new Set(list)].filter((v) => !taken.has(v));
+}
+
+/**
  * The egg's idle sleep setting: a mode of SLEEP_MODES, `auto` (`true`, or `{}` without a mode: the mode is guessed from
  * the egg) or null (servers of the egg can't sleep). An unknown mode name is null, not a guess: a guessed TCP listener
  * for a UDP game would never wake, and `"no"` or `"false"` must not turn sleep on.
@@ -571,6 +820,30 @@ function licenceClash(features, env) {
   );
 }
 
+/** Protocols an SRV record may name (`_<service>._<protocol>`). */
+export const SRV_PROTOCOLS = Object.freeze(['tcp', 'udp', 'tls']);
+/** An SRV service name without its underscore: letters, digits and hyphens, as in `minecraft` or `ts3`. */
+export const SRV_SERVICE = /^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$/;
+
+/**
+ * The egg's SRV record for server subdomains (`features.srv: { service, protocol }`), so players connect by name
+ * without a port: `{ service: 'minecraft', protocol: 'tcp' }` publishes `_minecraft._tcp.<name>`. `false` says the
+ * game reads no SRV record (only an A record is made). Undefined when the egg says nothing (the panel's built-in
+ * rules then decide), null when the value is malformed.
+ */
+export function srvRecord(features) {
+  const raw = features?.srv;
+  if (raw === undefined) return undefined;
+  if (raw === false) return false;
+  if (!isObj(raw) || typeof raw.service !== 'string') return null;
+  const service = raw.service.toLowerCase().replace(/^_/, '');
+  const protocol = String(raw.protocol ?? 'tcp')
+    .toLowerCase()
+    .replace(/^_/, '');
+  if (!SRV_SERVICE.test(service) || !SRV_PROTOCOLS.includes(protocol)) return null;
+  return { service, protocol };
+}
+
 /** Problems with a Players tab action template (a command or a list of up to 4); null/false turns the action off. */
 function playersTemplateProblem(action, value) {
   if (value === null || value === false) return null;
@@ -605,6 +878,7 @@ export function featureProblems(f, envNames = new Set()) {
     if (!isObj(f.fixed_ports)) p.push('features.fixed_ports must be an object');
     else p.push(...fixedPortSpecs(f).invalid);
   }
+  p.push(...localPortVars(f).invalid);
   // Tentacle ignores a port readiness it can't use and waits for the done text alone.
   for (const w of readyPortSpec(f, envNames).invalid) p.push(`${w}; the start is detected from the console text only`);
   // An object without a type is `minecraft`, like `true` (see rconFeature).
@@ -674,6 +948,18 @@ export function featureProblems(f, envNames = new Set()) {
         if (!hasVar(name)) p.push(`generated_secrets: ${name} is not a variable of the egg`);
     }
   }
+  if (f.generated_passwords !== undefined) {
+    if (!Array.isArray(f.generated_passwords) || !f.generated_passwords.every((v) => typeof v === 'string' && v)) {
+      p.push('features.generated_passwords must be a list of variable names');
+    } else {
+      const filled = new Set([...(isObj(f.port_vars) ? Object.keys(f.port_vars) : []), ...generatedSecretVariables(f)]);
+      for (const name of f.generated_passwords) {
+        if (!hasVar(name)) p.push(`generated_passwords: ${name} is not a variable of the egg`);
+        else if (filled.has(name))
+          p.push(`generated_passwords: ${name} is already filled by the panel (a port or a generated secret)`);
+      }
+    }
+  }
   p.push(...installSandboxProblems(f.install_sandbox));
   if (f.steam_workshop !== undefined && f.steam_workshop !== false && !workshopGame({ features: f }))
     p.push(
@@ -698,6 +984,8 @@ export function featureProblems(f, envNames = new Set()) {
   // `false` turns the maintenance broadcast off (tentacle/src/server/maintenance.js).
   if (f.broadcast_command !== undefined && f.broadcast_command !== false && typeof f.broadcast_command !== 'string')
     p.push('features.broadcast_command must be a command or false');
+  if (f.srv !== undefined && srvRecord(f) === null)
+    p.push(`features.srv must be false or { service, protocol } (protocol ${SRV_PROTOCOLS.join(', ')}); no SRV record`);
   if (f.eula_variable !== undefined) {
     const ev = eulaVariable(f);
     const env = isObj(f.eula_variable) ? f.eula_variable.env : null;

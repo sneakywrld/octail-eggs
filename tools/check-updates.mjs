@@ -14,7 +14,8 @@
  * What counts as a pin (each found in the install script, or in a variable's default the script reads):
  *   github      https://github.com/<owner>/<repo>/releases/download/<prefix>${VAR}<suffix>/… with VAR set to a literal
  *               (VAR=1.2.3, or VAR="${EGG_VARIABLE:-1.2.3}" with the variable's default): the newest release
- *               (prereleases only when the pinned release is one)
+ *               (prereleases only when the pinned release is one; <prefix> may hold slashes, as in SpigotMC's
+ *               build/b203; a variant of a release, such as 0.8.1-vr next to 0.8.1, is not a newer one)
  *   jenkins     a Jenkins job URL (…/job/<Name>) with a <NAME>_BUILD variable holding a build number: the job's last
  *               successful build
  *   steamrt     repo.steampowered.com/steamrt-images-<branch>/snapshots/${VAR}: the snapshot the Steam client ships
@@ -103,7 +104,8 @@ export function findPins(egg) {
 
   // GitHub release downloads whose tag is built from a variable.
   for (const m of script.matchAll(
-    /https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/releases\/download\/([^/\s"'$]*)\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?([^/\s"'$]*)\//g,
+    // The tag may hold slashes before the variable (SpigotMC's build/b203).
+    /https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/releases\/download\/((?:[^/\s"'$]+\/)*[^/\s"'$]*)\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?([^/\s"'$]*)\//g,
   )) {
     const [, owner, repo, prefix, name, suffix] = m;
     const pinned = shellValue(script, name, vars);
@@ -212,7 +214,13 @@ export async function latestFor(pin, http) {
       // A release candidate or preview counts as a prerelease even when it isn't marked as one.
       const pre = (r) => r.prerelease === true || PRERELEASE.test(r.tag_name);
       const mine = releases.find((r) => r.tag_name === tag) ?? { tag_name: tag, prerelease: false };
-      const pick = releases.filter((r) => !r.draft && (!pre(r) || pre(mine)));
+      // A variant of a release (TES3MP's 0.8.1-vr next to 0.8.1) is another build of it, not a newer one.
+      const variant = (r) =>
+        r.tag_name !== tag &&
+        releases.some(
+          (o) => r.tag_name.startsWith(`${o.tag_name}-`) && /^-[A-Za-z]+$/.test(r.tag_name.slice(o.tag_name.length)),
+        );
+      const pick = releases.filter((r) => !r.draft && !variant(r) && (!pre(r) || pre(mine)));
       if (!pick.length) throw new Error(`${pin.repo} has no releases`);
       const latestTag = pick[0].tag_name;
       const latest =

@@ -4,7 +4,7 @@
 
 [![Validate eggs](https://github.com/sneakywrld/octail-eggs/actions/workflows/validate.yml/badge.svg)](https://github.com/sneakywrld/octail-eggs/actions/workflows/validate.yml)
 
-The game-server eggs [Octail](https://github.com/sneakywrld) ships and tests: 158 eggs, one JSON file
+The game-server eggs [Octail](https://github.com/sneakywrld) ships and tests: 161 eggs, one JSON file
 per game, in a folder per category. They use the Pterodactyl and Pelican egg formats (`PTDL_v2`,
 `PLCN_v1`–`PLCN_v3`) with Octail's additions in `x_octail` (category, server tools, extra ports, RCON, idle sleep,
 install sandbox, resource hints, start detection by port), which other panels ignore. Every egg runs on our own runtime images,
@@ -21,14 +21,14 @@ in [CHANGELOG.md](CHANGELOG.md); the history of every egg and the rules they fol
 
 ## Stats
 
-[![eggs: 158](https://img.shields.io/badge/eggs-158-blue)](#all-games) [![categories: 13](https://img.shields.io/badge/categories-13-blue)](#categories) [![smoke tests: 143 passed of 158](https://img.shields.io/badge/smoke%20tests-143%20passed%20of%20158-brightgreen)](TESTED.md) [![pass rate: 100%](https://img.shields.io/badge/pass%20rate-100%25-brightgreen)](TESTED.md) [![last smoke run: 2026-10-25](https://img.shields.io/badge/last%20smoke%20run-2026--10--25-informational)](TESTED.md) [![runtime images: 31](https://img.shields.io/badge/runtime%20images-31-2496ED)](https://github.com/sneakywrld/octail-yolks) [![new in 30 days: 158](https://img.shields.io/badge/new%20in%2030%20days-158-blueviolet)](#stats)
+[![eggs: 161](https://img.shields.io/badge/eggs-161-blue)](#all-games) [![categories: 13](https://img.shields.io/badge/categories-13-blue)](#categories) [![smoke tests: 146 passed of 161](https://img.shields.io/badge/smoke%20tests-146%20passed%20of%20161-brightgreen)](TESTED.md) [![pass rate: 100%](https://img.shields.io/badge/pass%20rate-100%25-brightgreen)](TESTED.md) [![last smoke run: 2026-12-24](https://img.shields.io/badge/last%20smoke%20run-2026--12--24-informational)](TESTED.md) [![runtime images: 31](https://img.shields.io/badge/runtime%20images-31-2496ED)](https://github.com/sneakywrld/octail-yolks) [![new in 30 days: 1](https://img.shields.io/badge/new%20in%2030%20days-1-blueviolet)](#stats)
 
-**158 eggs** in 13 categories, running on 31 runtime images.
-Real runs on our nodes (install, start, a console command, stop): **143 passed**, 0 failed,
+**161 eggs** in 13 categories, running on 31 runtime images.
+Real runs on our nodes (install, start, a console command, stop): **146 passed**, 0 failed,
 15 blocked (a login, a licence or more resources needed) and 0 not run on the current images
-yet: 100 % of runs pass and 90.5 % of eggs have one. Last smoke run: 2026-10-25. Details per egg in [TESTED.md](TESTED.md).
+yet: 100 % of runs pass and 90.7 % of eggs have one. Last smoke run: 2026-12-24. Details per egg in [TESTED.md](TESTED.md).
 
-Added in the last 30 days (since 2026-10-02): **158**, [AssaultCube](standalone/assaultcube.json) (2026-10-23), [Ballistic Overkill](steam/ballistic-overkill.json) (2026-10-23), [Bun App](apps/bun-app.json) (2026-10-23), [Chivalry: Medieval Warfare](steam/chivalry-medieval-warfare.json) (2026-10-23), [Cuberite](minecraft/cuberite.json) (2026-10-23), [Deno App](apps/deno-app.json) (2026-10-23), [ET: Legacy](standalone/et-legacy.json) (2026-10-23), [FOUNDRY](steam/foundry.json) (2026-10-23), [Gate](minecraft/gate.json) (2026-10-23), [Lavalink](apps/lavalink.json) (2026-10-23), and 148 more.
+Added in the last 30 days (since 2026-11-24): **1**, [Meowgafactory](standalone/meowgafactory.json) (2026-12-24).
 
 | Category | Eggs | ✅ Passed | ❌ Failed | ⚠️ Blocked | — Untested |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -41,37 +41,37 @@ Added in the last 30 days (since 2026-10-02): **158**, [AssaultCube](standalone/
 | [Terraria](terraria) | 3 | 3 | 0 | 0 | 0 |
 | [Steam games](steam) | 65 | 54 | 0 | 11 | 0 |
 | [SteamCMD](steamcmd) | 1 | 1 | 0 | 0 | 0 |
-| [Standalone games](standalone) | 23 | 20 | 0 | 3 | 0 |
+| [Standalone games](standalone) | 26 | 23 | 0 | 3 | 0 |
 | [Voice servers](voice) | 2 | 2 | 0 | 0 | 0 |
 | [Apps](apps) | 12 | 11 | 0 | 1 | 0 |
 | [Testing](testing) | 1 | 1 | 0 | 0 | 0 |
-| **All** | **158** | **143** | **0** | **15** | **0** |
+| **All** | **161** | **146** | **0** | **15** | **0** |
 
 | Runtime image | Games | ✅ Passed |
 | --- | ---: | ---: |
 | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | 47 | 40 |
-| [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 29 | 26 |
+| [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | 30 | 27 |
 | [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) | 22 | 22 |
+| [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 21 | 20 |
 | [`source`](https://github.com/sneakywrld/octail-yolks#source) | 21 | 21 |
-| [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | 20 | 19 |
 | [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) | 18 | 18 |
 | [`wine`](https://github.com/sneakywrld/octail-yolks#wine) | 14 | 11 |
 | [`java_11`](https://github.com/sneakywrld/octail-yolks#java_11) | 12 | 12 |
 | [`java_8`](https://github.com/sneakywrld/octail-yolks#java_8) | 12 | 12 |
 | [`proton`](https://github.com/sneakywrld/octail-yolks#proton) | 6 | 6 |
+| [`steamcmd_ubuntu`](https://github.com/sneakywrld/octail-yolks#steamcmd_ubuntu) | 4 | 3 |
 | [`wine_staging`](https://github.com/sneakywrld/octail-yolks#wine_staging) | 4 | 3 |
 | [`dotnet_10`](https://github.com/sneakywrld/octail-yolks#dotnet_10) | 3 | 3 |
-| [`steamcmd_ubuntu`](https://github.com/sneakywrld/octail-yolks#steamcmd_ubuntu) | 3 | 2 |
+| [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | 3 | 3 |
 | [`alpine`](https://github.com/sneakywrld/octail-yolks#alpine) | 2 | 2 |
 | [`dotnet_8`](https://github.com/sneakywrld/octail-yolks#dotnet_8) | 2 | 2 |
-| [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | 2 | 2 |
+| [`nodejs_24`](https://github.com/sneakywrld/octail-yolks#nodejs_24) | 2 | 2 |
 | [`bun_1`](https://github.com/sneakywrld/octail-yolks#bun_1) | 1 | 1 |
 | [`deno_2`](https://github.com/sneakywrld/octail-yolks#deno_2) | 1 | 1 |
 | [`dotnet_9`](https://github.com/sneakywrld/octail-yolks#dotnet_9) | 1 | 1 |
 | [`go_1.26`](https://github.com/sneakywrld/octail-yolks#go_1.26) | 1 | 1 |
 | [`go_1.27`](https://github.com/sneakywrld/octail-yolks#go_1.27) | 1 | 1 |
 | [`nodejs_20`](https://github.com/sneakywrld/octail-yolks#nodejs_20) | 1 | 1 |
-| [`nodejs_24`](https://github.com/sneakywrld/octail-yolks#nodejs_24) | 1 | 1 |
 | [`nodejs_26`](https://github.com/sneakywrld/octail-yolks#nodejs_26) | 1 | 1 |
 | [`python_3.12`](https://github.com/sneakywrld/octail-yolks#python_3.12) | 1 | 1 |
 | [`python_3.13`](https://github.com/sneakywrld/octail-yolks#python_3.13) | 1 | 1 |
@@ -81,13 +81,13 @@ Added in the last 30 days (since 2026-10-02): **158**, [AssaultCube](standalone/
 | [`steamcmd_dotnet`](https://github.com/sneakywrld/octail-yolks#steamcmd_dotnet) | 1 | 1 |
 | [`steamcmd_sniper`](https://github.com/sneakywrld/octail-yolks#steamcmd_sniper) | 1 | 1 |
 
-Install scripts run in [`installer_debian`](https://github.com/sneakywrld/octail-yolks#installer_debian) (132), [`installer_alpine`](https://github.com/sneakywrld/octail-yolks#installer_alpine) (21), [`installer_java_21`](https://github.com/sneakywrld/octail-yolks#installer_java_21) (2), [`installer_java_11`](https://github.com/sneakywrld/octail-yolks#installer_java_11) (1), [`installer_java_25`](https://github.com/sneakywrld/octail-yolks#installer_java_25) (1), [`installer_java_8`](https://github.com/sneakywrld/octail-yolks#installer_java_8) (1).
+Install scripts run in [`installer_debian`](https://github.com/sneakywrld/octail-yolks#installer_debian) (134), [`installer_alpine`](https://github.com/sneakywrld/octail-yolks#installer_alpine) (22), [`installer_java_21`](https://github.com/sneakywrld/octail-yolks#installer_java_21) (2), [`installer_java_11`](https://github.com/sneakywrld/octail-yolks#installer_java_11) (1), [`installer_java_25`](https://github.com/sneakywrld/octail-yolks#installer_java_25) (1), [`installer_java_8`](https://github.com/sneakywrld/octail-yolks#installer_java_8) (1).
 
 Machine-readable: [stats.json](stats.json) (schema 1). The same numbers as a page: [docs/index.html](docs/index.html), served by GitHub Pages when it is switched on for `/docs`.
 
 <a name="all-games"></a>
 <details>
-<summary><b>All 158 games</b>: category, image and smoke-test result</summary>
+<summary><b>All 161 games</b>: category, image and smoke-test result</summary>
 
 | Game | Category | Image | Smoke test |
 | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ Machine-readable: [stats.json](stats.json) (schema 1). The same numbers as a pag
 | [BeamMP Server](standalone/beammp.json) | Standalone games | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | [⚠️ blocked: needs an AuthKey](TESTED.md#standalone-beammp) |
 | [Black Mesa: Deathmatch](source/black-mesa.json) | Source | [`source`](https://github.com/sneakywrld/octail-yolks#source) | [✅ pass · ready 17 s · peak 329 MiB](TESTED.md#source-black-mesa) |
 | [Bun App](apps/bun-app.json) | Apps | [`bun_1`](https://github.com/sneakywrld/octail-yolks#bun_1) | [✅ pass · ready 1 s · peak 4 MiB](TESTED.md#apps-bun-app) |
-| [BungeeCord](minecraft/bungeecord.json) | Minecraft | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | [✅ pass · ready 7 s · peak 155 MiB](TESTED.md#minecraft-bungeecord) |
+| [BungeeCord](minecraft/bungeecord.json) | Minecraft | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | [✅ pass · ready 8 s · peak 129 MiB](TESTED.md#minecraft-bungeecord) |
 | [Chivalry: Medieval Warfare](steam/chivalry-medieval-warfare.json) | Steam games | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | [✅ pass · ready 31 s · peak 102 MiB](TESTED.md#steam-chivalry-medieval-warfare) |
 | [Conan Exiles Enhanced](steam/conan-exiles.json) | Steam games | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | [✅ pass · ready 26 s · peak 5.4 GB](TESTED.md#steam-conan-exiles) |
 | [Core Keeper](steam/core-keeper.json) | Steam games | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | [✅ pass · ready 91 s · peak 1.7 GB](TESTED.md#steam-core-keeper) |
@@ -135,6 +135,7 @@ Machine-readable: [stats.json](stats.json) (schema 1). The same numbers as a pag
 | [Fabric](minecraft/fabric.json) | Minecraft | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | [✅ pass · ready 13 s · peak 455 MiB](TESTED.md#minecraft-fabric) |
 | [Factorio](standalone/factorio.json) | Standalone games | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | [✅ pass · ready 2 s · peak 389 MiB](TESTED.md#standalone-factorio) |
 | [Fistful of Frags](source/fistful-of-frags.json) | Source | [`source`](https://github.com/sneakywrld/octail-yolks#source) | [✅ pass · ready 16 s · peak 203 MiB](TESTED.md#source-fistful-of-frags) |
+| [FiveM](standalone/fivem.json) | Standalone games | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | [✅ pass](TESTED.md#standalone-fivem) |
 | [Folia](minecraft/folia.json) | Minecraft | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | [✅ pass · ready 19 s · peak 807 MiB](TESTED.md#minecraft-folia) |
 | [Forge](minecraft/forge.json) | Minecraft | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | [✅ pass · ready 16 s · peak 484 MiB](TESTED.md#minecraft-forge) |
 | [FOUNDRY](steam/foundry.json) | Steam games | [`wine`](https://github.com/sneakywrld/octail-yolks#wine) | [✅ pass · ready 53 s · peak 3 GB](TESTED.md#steam-foundry) |
@@ -161,6 +162,7 @@ Machine-readable: [stats.json](stats.json) (schema 1). The same numbers as a pag
 | [Left 4 Dead 2](source/left-4-dead-2.json) | Source | [`source`](https://github.com/sneakywrld/octail-yolks#source) | [✅ pass · ready 13 s · peak 199 MiB](TESTED.md#source-left-4-dead-2) |
 | [Luanti](standalone/luanti.json) | Standalone games | [`alpine`](https://github.com/sneakywrld/octail-yolks#alpine) | [✅ pass · ready 2 s · peak 18 MiB](TESTED.md#standalone-luanti) |
 | [MariaDB](apps/mariadb.json) | Apps | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | [✅ pass · ready 1 s · peak 79 MiB](TESTED.md#apps-mariadb) |
+| [Meowgafactory](standalone/meowgafactory.json) | Standalone games | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | [✅ pass · ready 9 s · peak 842 MiB](TESTED.md#standalone-meowgafactory) |
 | [Mindustry](standalone/mindustry.json) | Standalone games | [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) | [✅ pass · ready 4 s · peak 174 MiB](TESTED.md#standalone-mindustry) |
 | [Mohist](minecraft/mohist.json) | Minecraft | [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) | [✅ pass · ready 91 s · peak 1.7 GB](TESTED.md#minecraft-mohist) |
 | [Mordhau](steam/mordhau.json) | Steam games | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | [✅ pass · ready 25 s · peak 612 MiB](TESTED.md#steam-mordhau) |
@@ -207,7 +209,7 @@ Machine-readable: [stats.json](stats.json) (schema 1). The same numbers as a pag
 | [Source Engine Game (SRCDS)](source/generic.json) | Source | [`source`](https://github.com/sneakywrld/octail-yolks#source) | [✅ pass · ready 66 s · peak 132 MiB](TESTED.md#source-generic) |
 | [Space Engineers](steam/space-engineers.json) | Steam games | [`wine`](https://github.com/sneakywrld/octail-yolks#wine) | [✅ pass · ready 116 s · peak 2.3 GB](TESTED.md#steam-space-engineers) |
 | [Space Station 14](standalone/space-station-14.json) | Standalone games | [`dotnet_10`](https://github.com/sneakywrld/octail-yolks#dotnet_10) | [✅ pass · ready 11 s · peak 505 MiB](TESTED.md#standalone-space-station-14) |
-| [Spigot](minecraft/spigot.json) | Minecraft | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | [✅ pass · ready 19 s · peak 507 MiB](TESTED.md#minecraft-spigot) |
+| [Spigot](minecraft/spigot.json) | Minecraft | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | [✅ pass · ready 18 s · peak 536 MiB](TESTED.md#minecraft-spigot) |
 | [SpongeVanilla](minecraft/sponge.json) | Minecraft | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | [✅ pass · ready 46 s · peak 917 MiB](TESTED.md#minecraft-sponge) |
 | [Squad](steam/squad.json) | Steam games | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | [✅ pass · ready 16 s · peak 4.2 GB](TESTED.md#steam-squad) |
 | [Squad 44](steam/squad-44.json) | Steam games | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | [✅ pass · ready 31 s · peak 3 GB](TESTED.md#steam-squad-44) |
@@ -233,7 +235,7 @@ Machine-readable: [stats.json](stats.json) (schema 1). The same numbers as a pag
 | [Unreal Tournament 2004](standalone/unreal-tournament-2004.json) | Standalone games | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | [✅ pass · ready 1 s · peak 87 MiB](TESTED.md#standalone-unreal-tournament-2004) |
 | [Unturned](steam/unturned.json) | Steam games | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | [✅ pass · ready 31 s · peak 935 MiB](TESTED.md#steam-unturned) |
 | [Unvanquished](standalone/unvanquished.json) | Standalone games | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | [✅ pass · ready 1 s · peak 48 MiB](TESTED.md#standalone-unvanquished) |
-| [Uptime Kuma](apps/uptime-kuma.json) | Apps | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | [✅ pass · ready 23 s · peak 404 MiB](TESTED.md#apps-uptime-kuma) |
+| [Uptime Kuma](apps/uptime-kuma.json) | Apps | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | [✅ pass · ready 18 s · peak 405 MiB](TESTED.md#apps-uptime-kuma) |
 | [Urban Terror](standalone/urban-terror.json) | Standalone games | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | [✅ pass · ready 1 s · peak 94 MiB](TESTED.md#standalone-urban-terror) |
 | [V Rising BepInEx](steam/v-rising.json) | Steam games | [`wine_staging`](https://github.com/sneakywrld/octail-yolks#wine_staging) | [✅ pass · ready 73 s · peak 1.8 GB](TESTED.md#steam-v-rising) |
 | [Valheim](valheim/valheim.json) | Valheim | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | [✅ pass · ready 21 s · peak 1.3 GB](TESTED.md#valheim-valheim) |
@@ -243,6 +245,7 @@ Machine-readable: [stats.json](stats.json) (schema 1). The same numbers as a pag
 | [Vanilla Minecraft](minecraft/vanilla.json) | Minecraft | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | [✅ pass · ready 14 s · peak 447 MiB](TESTED.md#minecraft-vanilla) |
 | [VEIN](steam/vein.json) | Steam games | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | [✅ pass · ready 22 s · peak 3.4 GB](TESTED.md#steam-vein) |
 | [Velocity](minecraft/velocity.json) | Minecraft | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | [✅ pass · ready 2 s · peak 229 MiB](TESTED.md#minecraft-velocity) |
+| [Veloren](standalone/veloren.json) | Standalone games | [`steamcmd_ubuntu`](https://github.com/sneakywrld/octail-yolks#steamcmd_ubuntu) | [✅ pass](TESTED.md#standalone-veloren) |
 | [Vintage Story](standalone/vintage-story.json) | Standalone games | [`dotnet_10`](https://github.com/sneakywrld/octail-yolks#dotnet_10) | [✅ pass · ready 33 s · peak 1.2 GB](TESTED.md#standalone-vintage-story) |
 | [Warfork](steam/warfork.json) | Steam games | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | [✅ pass · ready 17 s · peak 96 MiB](TESTED.md#steam-warfork) |
 | [Windrose](steam/windrose.json) | Steam games | [`proton`](https://github.com/sneakywrld/octail-yolks#proton) | [✅ pass · ready 31 s · peak 1 GB](TESTED.md#steam-windrose) |
@@ -286,7 +289,7 @@ Imported install scripts need a staff review before they run, except scripts ide
 | [Terraria](#terraria) | [`terraria/`](terraria) | 3 | Terraria, vanilla and tModLoader |
 | [Steam games](#steam-games) | [`steam/`](steam) | 65 | other games installed with SteamCMD |
 | [SteamCMD](#steamcmd) | [`steamcmd/`](steamcmd) | 1 | the generic SteamCMD egg for any game with an app id |
-| [Standalone games](#standalone-games) | [`standalone/`](standalone) | 23 | games downloaded from their own sites |
+| [Standalone games](#standalone-games) | [`standalone/`](standalone) | 26 | games downloaded from their own sites |
 | [Voice servers](#voice-servers) | [`voice/`](voice) | 2 | voice chat servers: TeamSpeak 3 and Mumble |
 | [Apps](#apps) | [`apps/`](apps) | 12 | generic Node.js, Bun, Deno, Python, Java and Go apps such as Discord bots |
 | [Testing](#testing) | [`testing/`](testing) | 1 | the tiny shell "game" Octail uses in CI and on test nodes |
@@ -307,9 +310,9 @@ Java (Paper, Fabric, Forge, NeoForge), the Velocity proxy and Bedrock. Folder: [
 
 | Game | Egg | Runtime images | Extra ports | Tested | Notes |
 | --- | --- | --- | --- | --- | --- |
-| Arclight | [arclight.json](minecraft/arclight.json) | [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) [`java_11`](https://github.com/sneakywrld/octail-yolks#java_11) [`java_8`](https://github.com/sneakywrld/octail-yolks#java_8) | – | [✓ 2026-10-13](TESTED.md#minecraft-arclight) | sleep (minecraft_java) |
+| Arclight | [arclight.json](minecraft/arclight.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) [`java_11`](https://github.com/sneakywrld/octail-yolks#java_11) [`java_8`](https://github.com/sneakywrld/octail-yolks#java_8) | – | [✓ 2026-10-13](TESTED.md#minecraft-arclight) | sleep (minecraft_java) |
 | Vanilla Bedrock | [bedrock.json](minecraft/bedrock.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-23](TESTED.md#minecraft-bedrock) | start detected by port |
-| BungeeCord | [bungeecord.json](minecraft/bungeecord.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) | – | [✓ 2026-10-12](TESTED.md#minecraft-bungeecord) | proxy |
+| BungeeCord | [bungeecord.json](minecraft/bungeecord.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) | – | [✓ 2026-12-24](TESTED.md#minecraft-bungeecord) | proxy |
 | Cuberite | [cuberite.json](minecraft/cuberite.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-23](TESTED.md#minecraft-cuberite) | sleep (minecraft_java) |
 | Fabric | [fabric.json](minecraft/fabric.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) [`java_11`](https://github.com/sneakywrld/octail-yolks#java_11) [`java_8`](https://github.com/sneakywrld/octail-yolks#java_8) | – | [✓ 2026-10-13](TESTED.md#minecraft-fabric) | sleep (minecraft_java) |
 | Folia | [folia.json](minecraft/folia.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) | – | [✓ 2026-10-24](TESTED.md#minecraft-folia) | set USER_AGENT before installing |
@@ -326,7 +329,7 @@ Java (Paper, Fabric, Forge, NeoForge), the Velocity proxy and Bedrock. Folder: [
 | Pufferfish | [pufferfish.json](minecraft/pufferfish.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) | – | [✓ 2026-10-24](TESTED.md#minecraft-pufferfish) | sleep (minecraft_java) |
 | Purpur | [purpur.json](minecraft/purpur.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) [`java_11`](https://github.com/sneakywrld/octail-yolks#java_11) [`java_8`](https://github.com/sneakywrld/octail-yolks#java_8) | – | [✓ 2026-10-13](TESTED.md#minecraft-purpur) | sleep (minecraft_java) |
 | Quilt | [quilt.json](minecraft/quilt.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) [`java_11`](https://github.com/sneakywrld/octail-yolks#java_11) [`java_8`](https://github.com/sneakywrld/octail-yolks#java_8) | – | [✓ 2026-10-13](TESTED.md#minecraft-quilt) | sleep (minecraft_java) |
-| Spigot | [spigot.json](minecraft/spigot.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) [`java_11`](https://github.com/sneakywrld/octail-yolks#java_11) [`java_8`](https://github.com/sneakywrld/octail-yolks#java_8) | – | [✓ 2026-10-24](TESTED.md#minecraft-spigot) | sleep (minecraft_java) |
+| Spigot | [spigot.json](minecraft/spigot.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) [`java_11`](https://github.com/sneakywrld/octail-yolks#java_11) [`java_8`](https://github.com/sneakywrld/octail-yolks#java_8) | – | [✓ 2026-12-24](TESTED.md#minecraft-spigot) | sleep (minecraft_java) |
 | SpongeVanilla | [sponge.json](minecraft/sponge.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) [`java_11`](https://github.com/sneakywrld/octail-yolks#java_11) [`java_8`](https://github.com/sneakywrld/octail-yolks#java_8) | – | [✓ 2026-10-24](TESTED.md#minecraft-sponge) | sleep (minecraft_java) |
 | Vanilla Minecraft | [vanilla.json](minecraft/vanilla.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) [`java_11`](https://github.com/sneakywrld/octail-yolks#java_11) [`java_8`](https://github.com/sneakywrld/octail-yolks#java_8) | – | [✓ 2026-10-24](TESTED.md#minecraft-vanilla) | sleep (minecraft_java) |
 | Velocity | [velocity.json](minecraft/velocity.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) | – | [✓ 2026-10-23](TESTED.md#minecraft-velocity) | proxy, set USER_AGENT before installing |
@@ -401,7 +404,7 @@ Terraria, vanilla and tModLoader. Folder: [`terraria/`](terraria).
 | Game | Egg | Runtime images | Extra ports | Tested | Notes |
 | --- | --- | --- | --- | --- | --- |
 | tModloader | [tmodloader.json](terraria/tmodloader.json) | [`dotnet_8`](https://github.com/sneakywrld/octail-yolks#dotnet_8) | – | [✓ 2026-10-24](TESTED.md#terraria-tmodloader) | sleep (tcp) |
-| Terraria TShock | [tshock.json](terraria/tshock.json) | [`dotnet_9`](https://github.com/sneakywrld/octail-yolks#dotnet_9) [`dotnet_10`](https://github.com/sneakywrld/octail-yolks#dotnet_10) | REST_PORT +1 | [✓ 2026-10-13](TESTED.md#terraria-tshock) | Players tab, sleep (tcp) |
+| Terraria TShock | [tshock.json](terraria/tshock.json) | [`dotnet_9`](https://github.com/sneakywrld/octail-yolks#dotnet_9) [`dotnet_10`](https://github.com/sneakywrld/octail-yolks#dotnet_10) | REST_PORT +1 (local only) | [✓ 2026-10-13](TESTED.md#terraria-tshock) | Players tab, sleep (tcp) |
 | Terraria Vanilla | [vanilla.json](terraria/vanilla.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-23](TESTED.md#terraria-vanilla) | sleep (tcp) |
 
 ### Steam games
@@ -446,7 +449,7 @@ Other games installed with SteamCMD. Folder: [`steam/`](steam).
 | Night of the Dead | [night-of-the-dead.json](steam/night-of-the-dead.json) | [`wine`](https://github.com/sneakywrld/octail-yolks#wine) | QUERY_PORT +1 | [✓ 2026-10-24](TESTED.md#steam-night-of-the-dead) | player count, Wine, no console input, start detected by port |
 | Nightingale | [nightingale.json](steam/nightingale.json) | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | – | [✓ 2026-10-24](TESTED.md#steam-nightingale) | no console input, start detected by port |
 | Operation: Harsh Doorstop | [operation-harsh-doorstop.json](steam/operation-harsh-doorstop.json) | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | QUERY_PORT +1, RCON_PORT +2 | [✓ 2026-10-24](TESTED.md#steam-operation-harsh-doorstop) | Players tab, no console input, start detected by port |
-| Palworld | [palworld.json](steam/palworld.json) | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | REST_API_PORT +1 | [✓ 2026-10-25](TESTED.md#steam-palworld) | Players tab, sleep (udp) |
+| Palworld | [palworld.json](steam/palworld.json) | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | REST_API_PORT +1 (local only) | [✓ 2026-10-25](TESTED.md#steam-palworld) | Players tab, sleep (udp) |
 | Pavlov VR | [pavlov-vr.json](steam/pavlov-vr.json) | [`steamcmd_ubuntu`](https://github.com/sneakywrld/octail-yolks#steamcmd_ubuntu) | RCON_PORT +1, status helper +400 | [—](TESTED.md#steam-pavlov-vr) | no console input |
 | PixARK | [pixark.json](steam/pixark.json) | [`wine`](https://github.com/sneakywrld/octail-yolks#wine) | QUERY_PORT +2, RCON_PORT +3, CUBE_PORT +4, second UDP socket +1 (optional) | [✓ 2026-10-24](TESTED.md#steam-pixark) | RCON (source), Players tab, Wine, no console input, start detected by port |
 | Project Zomboid | [project-zomboid.json](steam/project-zomboid.json) | [`steamcmd_debian`](https://github.com/sneakywrld/octail-yolks#steamcmd_debian) | STEAM_PORT +1 | [✓ 2026-10-24](TESTED.md#steam-project-zomboid) | player count, sleep (udp) |
@@ -495,8 +498,10 @@ Games downloaded from their own sites. Folder: [`standalone/`](standalone).
 | DDraceNetwork (DDNet) | [ddnet.json](standalone/ddnet.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-12](TESTED.md#standalone-ddnet) | start detected by port |
 | ET: Legacy | [et-legacy.json](standalone/et-legacy.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-23](TESTED.md#standalone-et-legacy) | start detected by port |
 | Factorio | [factorio.json](standalone/factorio.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | RCON_PORT +1 | [✓ 2026-10-24](TESTED.md#standalone-factorio) | RCON (factorio), Players tab, sleep (udp) |
+| FiveM | [fivem.json](standalone/fivem.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | TXADMIN_PORT +1 | [✓ 2026-12-04](TESTED.md#standalone-fivem) | start detected by port |
 | Hytale | [hytale.json](standalone/hytale.json) | [`java_25`](https://github.com/sneakywrld/octail-yolks#java_25) | – | [—](TESTED.md#standalone-hytale) | start detected by port |
 | Luanti | [luanti.json](standalone/luanti.json) | [`alpine`](https://github.com/sneakywrld/octail-yolks#alpine) | – | [✓ 2026-10-12](TESTED.md#standalone-luanti) | no console input, start detected by port |
+| Meowgafactory | [meowgafactory.json](standalone/meowgafactory.json) | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) [`nodejs_24`](https://github.com/sneakywrld/octail-yolks#nodejs_24) | – | [✓ 2026-12-24](TESTED.md#standalone-meowgafactory) | Players tab, start detected by port |
 | Mindustry | [mindustry.json](standalone/mindustry.json) | [`java_21`](https://github.com/sneakywrld/octail-yolks#java_21) [`java_17`](https://github.com/sneakywrld/octail-yolks#java_17) | – | [✓ 2026-10-12](TESTED.md#standalone-mindustry) | sleep (tcp) |
 | OpenArena | [openarena.json](standalone/openarena.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-13](TESTED.md#standalone-openarena) | start detected by port |
 | OpenRA | [openra.json](standalone/openra.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-23](TESTED.md#standalone-openra) | no console input, start detected by port |
@@ -511,6 +516,7 @@ Games downloaded from their own sites. Folder: [`standalone/`](standalone).
 | Unreal Tournament (1999) | [unreal-tournament-99.json](standalone/unreal-tournament-99.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | WEB_ADMIN_PORT +2, Unreal query +1 | [✓ 2026-10-16](TESTED.md#standalone-unreal-tournament-99) | no console input, start detected by port |
 | Unvanquished | [unvanquished.json](standalone/unvanquished.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-24](TESTED.md#standalone-unvanquished) | start detected by port |
 | Urban Terror | [urban-terror.json](standalone/urban-terror.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-13](TESTED.md#standalone-urban-terror) | start detected by port |
+| Veloren | [veloren.json](standalone/veloren.json) | [`steamcmd_ubuntu`](https://github.com/sneakywrld/octail-yolks#steamcmd_ubuntu) | – | [✓ 2026-12-04](TESTED.md#standalone-veloren) | start detected by port |
 | Vintage Story | [vintage-story.json](standalone/vintage-story.json) | [`dotnet_10`](https://github.com/sneakywrld/octail-yolks#dotnet_10) [`dotnet_8`](https://github.com/sneakywrld/octail-yolks#dotnet_8) | – | [✓ 2026-10-12](TESTED.md#standalone-vintage-story) | sleep (tcp) |
 | Xonotic | [xonotic.json](standalone/xonotic.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-12](TESTED.md#standalone-xonotic) | start detected by port |
 
@@ -539,7 +545,7 @@ Generic Node.js, Bun, Deno, Python, Java and Go apps such as Discord bots. Folde
 | PostgreSQL | [postgresql.json](apps/postgresql.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-23](TESTED.md#apps-postgresql) | no console input, start detected by port |
 | Python App | [python-app.json](apps/python-app.json) | [`python_3.15`](https://github.com/sneakywrld/octail-yolks#python_3.15) [`python_3.14`](https://github.com/sneakywrld/octail-yolks#python_3.14) [`python_3.13`](https://github.com/sneakywrld/octail-yolks#python_3.13) [`python_3.12`](https://github.com/sneakywrld/octail-yolks#python_3.12) | – | [✓ 2026-10-24](TESTED.md#apps-python-app) | start detected by port |
 | Red-DiscordBot | [red-discordbot.json](apps/red-discordbot.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [—](TESTED.md#apps-red-discordbot) | no console input |
-| Uptime Kuma | [uptime-kuma.json](apps/uptime-kuma.json) | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | – | [✓ 2026-10-23](TESTED.md#apps-uptime-kuma) | no console input, start detected by port |
+| Uptime Kuma | [uptime-kuma.json](apps/uptime-kuma.json) | [`nodejs_22`](https://github.com/sneakywrld/octail-yolks#nodejs_22) | – | [✓ 2026-12-24](TESTED.md#apps-uptime-kuma) | no console input, start detected by port |
 | Valkey (Redis-compatible) | [valkey.json](apps/valkey.json) | [`debian`](https://github.com/sneakywrld/octail-yolks#debian) | – | [✓ 2026-10-23](TESTED.md#apps-valkey) | no console input, start detected by port |
 
 ### Testing
@@ -696,8 +702,10 @@ additions hasn't been chosen yet.
 | [standalone/ddnet.json](standalone/ddnet.json) | games-standalone ddracenetwork/egg-d-d-race-network.json (pelican-eggs, MIT licence) |
 | [standalone/et-legacy.json](standalone/et-legacy.json) | Octail |
 | [standalone/factorio.json](standalone/factorio.json) | https://raw.githubusercontent.com/pelican-eggs/games-standalone/refs/heads/main/factorio/factorio/egg-factorio.yaml |
+| [standalone/fivem.json](standalone/fivem.json) | Octail |
 | [standalone/hytale.json](standalone/hytale.json) | Octail |
 | [standalone/luanti.json](standalone/luanti.json) | Octail |
+| [standalone/meowgafactory.json](standalone/meowgafactory.json) | Octail |
 | [standalone/mindustry.json](standalone/mindustry.json) | games-standalone mindustry/egg-mindustry.json (pelican-eggs, MIT licence) |
 | [standalone/openarena.json](standalone/openarena.json) | Octail |
 | [standalone/openra.json](standalone/openra.json) | Octail |
@@ -712,6 +720,7 @@ additions hasn't been chosen yet.
 | [standalone/unreal-tournament-99.json](standalone/unreal-tournament-99.json) | Octail |
 | [standalone/unvanquished.json](standalone/unvanquished.json) | Octail |
 | [standalone/urban-terror.json](standalone/urban-terror.json) | Octail |
+| [standalone/veloren.json](standalone/veloren.json) | Octail |
 | [standalone/vintage-story.json](standalone/vintage-story.json) | https://raw.githubusercontent.com/pelican-eggs/games-standalone/refs/heads/main/vintage_story/egg-vintage-story.json |
 | [standalone/xonotic.json](standalone/xonotic.json) | games-standalone xonotic/egg-xonotic.json (pelican-eggs, MIT licence) |
 | [voice/mumble.json](voice/mumble.json) | Octail |

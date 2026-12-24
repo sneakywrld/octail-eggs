@@ -20,6 +20,11 @@
  *   insecure-download            error    curl -k / --insecure, wget --no-check-certificate in the install script
  *   download-without-checksum    warning  the install script downloads from a source that publishes checksums
  *                                         (GitHub release digests, Mojang, PaperMC, Adoptium, Modrinth) and checks none
+ *   github-api-install           warning  the install script calls api.github.com, which answers 60 unauthenticated
+ *                                         calls an hour per address: installs on a busy node fail. github.com's
+ *                                         /releases/latest redirect names the newest tag, /releases/download/<tag>/<file>
+ *                                         (or /releases/latest/download/<file>) is the file, and the release's
+ *                                         /releases/expanded_assets/<tag> page lists each file's SHA-256 digest
  *
  * (Downloads over http:// are refused by validate.mjs itself.)
  */
@@ -27,6 +32,7 @@ import {
   eggFeatures,
   eggImages,
   eggStartupCommands,
+  generatedPasswordVariables,
   generatedSecretVariables,
   phpRegex,
   RESERVED_ENV,
@@ -50,6 +56,7 @@ export const LINT_RULES = Object.freeze({
   'port-not-in-startup': 'warning',
   'insecure-download': 'error',
   'download-without-checksum': 'warning',
+  'github-api-install': 'warning',
 });
 
 /**
@@ -97,7 +104,11 @@ const BUILTIN = new Set([...RESERVED_ENV, 'SERVER_MEMORY', 'SERVER_IP', 'SERVER_
 
 /** Download sources that publish a checksum next to the file, and how the rule names them. */
 export const CHECKSUM_SOURCES = Object.freeze([
-  { pattern: /api\.github\.com\/repos\/[^\s"']+\/releases/, name: 'GitHub releases (each asset has a sha256 digest)' },
+  {
+    pattern:
+      /api\.github\.com\/repos\/[^\s"']+\/releases|github\.com\/[^\s"'/]+\/[^\s"'/]+\/releases\/(latest\/)?download\//,
+    name: 'GitHub releases (each asset has a sha256 digest)',
+  },
   { pattern: /(piston-meta|launchermeta)\.mojang\.com/, name: "Mojang's version manifest (sha1)" },
   { pattern: /(fill|api)\.papermc\.io/, name: 'the PaperMC API (sha256)' },
   { pattern: /api\.adoptium\.net/, name: 'the Adoptium API (sha256)' },
@@ -135,6 +146,7 @@ function featureNames(features) {
   if (isObj(features.eula_variable)) add(features.eula_variable.env);
   if (isObj(features.ready)) add(features.ready.port);
   if (Array.isArray(features.generated_secrets)) features.generated_secrets.forEach(add);
+  if (Array.isArray(features.generated_passwords)) features.generated_passwords.forEach(add);
   // Anything else under x_octail.features that is a string naming an env var in an `*_var`/`*_env` key.
   const walk = (o) => {
     if (Array.isArray(o)) o.forEach(walk);
@@ -324,10 +336,11 @@ export function eggLint(egg, { yolksTags = null } = {}) {
   const script = str(inst.script);
   const config = configText(egg);
   const fromFeatures = featureNames(features);
-  // Filled by the panel when a server is created: assigned ports, the RCON password, generated secrets.
+  // Filled by the panel when a server is created: assigned ports, the RCON password, generated secrets and passwords.
   const panelFilled = new Set([
     ...(isObj(features.port_vars) ? Object.keys(features.port_vars) : []),
     ...generatedSecretVariables(features),
+    ...generatedPasswordVariables(features),
     rconVariables(features).port,
   ]);
   const used = new Set([
@@ -389,5 +402,10 @@ export function eggLint(egg, { yolksTags = null } = {}) {
         `the install script downloads from ${sources.join(' and ')} but checks no checksum`,
       );
   }
+  if (/\bapi\.github\.com\b/.test(code))
+    add(
+      'github-api-install',
+      "the install script calls api.github.com, which allows 60 unauthenticated calls an hour per address (installs on a busy node fail): use github.com's /releases/latest redirect for the tag and /releases/download/<tag>/<file> for the file",
+    );
   return out;
 }

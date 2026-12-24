@@ -158,6 +158,7 @@
   ],
   "x_octail": {
     "category": "Holdfast: Nations At War",
+    "pull_policy": "always",
     "features": {
       "no_console_input": true,
       "player_query": {

@@ -258,6 +258,7 @@
   ],
   "x_octail": {
     "category": "Smalland: Survive the Wilds",
+    "pull_policy": "always",
     "features": {
       "no_console_input": true,
       "ready": {

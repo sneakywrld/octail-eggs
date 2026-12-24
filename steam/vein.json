@@ -153,6 +153,7 @@
   ],
   "x_octail": {
     "category": "VEIN",
+    "pull_policy": "always",
     "features": {
       "no_console_input": true,
       "player_query": {

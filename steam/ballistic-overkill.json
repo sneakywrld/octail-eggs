@@ -151,6 +151,7 @@
   ],
   "x_octail": {
     "category": "Ballistic Overkill",
+    "pull_policy": "always",
     "features": {
       "no_console_input": true,
       "players": {

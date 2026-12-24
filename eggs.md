@@ -37,7 +37,8 @@ installs and runs on Octail's own images.
 - **Octail's extensions live under `x_octail`**, which other panels ignore and which survives import and export:
   the category, port variables (`port_vars`: query, RCON and beacon ports the panel allocates per server instead of
   fixed defaults that clash on one node), `fixed_ports` (ports a game opens at a fixed offset, such as Pavlov VR's
-  status port at +400), RCON (`rcon`: Source, Minecraft, WebRCON, Factorio, Satisfactory's API), player lists
+  status port at +400), `local_ports` (port variables the node publishes on 127.0.0.1 only, such as Palworld's
+  REST API), RCON (`rcon`: Source, Minecraft, WebRCON, Factorio, Satisfactory's API), player lists
   (`player_query`, `players`), idle sleep, broadcast commands, port readiness (`ready`: the server counts as started
   once its game port is bound), `steam_login`, `eula_variable`, write-only (`secret`) and multi-line variables, resource
   hints, install sandbox settings and the server tools an egg offers (mod and plugin browsers, version changers,
@@ -58,7 +59,7 @@ installs and runs on Octail's own images.
 - **Checked downloads.** Every install download goes over HTTPS, and where a project publishes a strong checksum
   (SHA-256, SHA-512, Mojang's SHA-1) the install script checks it and fails on a mismatch; where none is published,
   the script pins the hash of a file we downloaded. What can't be verified is listed in the panel's `eggs/README.md`:
-  Purpur (MD5 only), BungeeCord (no checksum), Pufferfish (no checksum; two builds pinned) and Valve's SteamCMD bootstrap
+  Purpur (MD5 only), Pufferfish (no checksum; two builds pinned) and Valve's SteamCMD bootstrap
   tarball (no checksum; SteamCMD then updates itself from Steam, which Steam checks).
 - **Installs fail loudly.** Every SteamCMD install retries its download up to three times (a fresh SteamCMD fails its
   first `app_update` with "Missing configuration") and fails when the server binary isn't there afterwards, instead of
@@ -118,6 +119,18 @@ stop):
 ## Changelog
 
 Newest first. Dates are when the work landed in the panel repository; "round" is the batch of parallel work it came in.
+
+### 2026-12-24: Spigot and BungeeCord follow SpigotMC to GitHub
+
+- **Spigot and BungeeCord installs were failing**: SpigotMC left its Jenkins (`hub.spigotmc.org/jenkins`, and md_5's
+  `ci.md-5.net` before it) for GitHub releases, and the Jenkins API the two install scripts asked answers 404. Both
+  now read `github.com/SpigotMC/BuildTools` and `github.com/SpigotMC/BungeeCord` (tags `build/b<number>`), without
+  GitHub's REST API, and check the download against the SHA-256 GitHub lists for the release file, which neither had
+  before. Spigot's pinned BuildTools is build 203 (builds before 202 are not on GitHub); BungeeCord's build variable
+  takes a GitHub build number.
+- **Uptime Kuma** defaults to 2.5.13, with its two SHA-256 recorded next to the older ones.
+- **`tools/check-updates.mjs`** reads tags with a slash (`build/b203`) and no longer reports a variant of the pinned
+  release as newer (TES3MP's `0.8.1-vr`).
 
 ### 2026-10-25: the last three, and the panel's copies
 

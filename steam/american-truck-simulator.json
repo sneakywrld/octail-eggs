@@ -95,6 +95,7 @@
   ],
   "x_octail": {
     "category": "Truck Simulator",
+    "pull_policy": "always",
     "features": {
       "player_query": {
         "type": "a2s",

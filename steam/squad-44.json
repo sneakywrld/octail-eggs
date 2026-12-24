@@ -197,6 +197,7 @@
   ],
   "x_octail": {
     "category": "Squad 44",
+    "pull_policy": "always",
     "features": {
       "players": {
         "list": "a2s",

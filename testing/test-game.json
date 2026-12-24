@@ -7,7 +7,7 @@
   "uuid": "0192f000-0000-7000-8000-00000000c0de",
   "name": "Octail Test Game",
   "author": "octail@meowgafactory.com",
-  "description": "Prints a start-detection line, echoes console input and exits cleanly on \"stop\". Uses almost no memory. The install script writes start.sh, because the yolk entrypoint runs the startup line without a shell.",
+  "description": "Prints a start-detection line, echoes console input and exits cleanly on \"stop\". Uses almost no memory. It also answers on its main port (TCP, and UDP to one of a few datagrams) with \"octail-test-game <server uuid> <port>\", so tests can check a port reaches the right server. The install script writes start.sh, because the yolk entrypoint runs the startup line without a shell.",
   "tags": [
     "test"
   ],
@@ -39,7 +39,7 @@
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/ash\nset -e\ncd /mnt/server\necho \"installed at $(date -u +%FT%TZ)\" > installed.txt\ntouch server.properties\ncat > start.sh <<'EOS'\n#!/bin/sh\n# Octail test game: prints the start line, echoes console input, exits cleanly on \"stop\".\necho \"[test-game] Server started on port ${SERVER_PORT} (motd: ${MOTD})\"\nwhile read -r line; do\n  echo \"[test-game] echo: $line\"\n  if [ \"$line\" = \"stop\" ]; then echo \"[test-game] stopping\"; exit 0; fi\ndone\nEOS\nchmod +x start.sh\necho \"[test-game] install finished\"\n",
+      "script": "#!/bin/ash\nset -e\ncd /mnt/server\necho \"installed at $(date -u +%FT%TZ)\" > installed.txt\ntouch server.properties\ncat > .hello.sh <<'EOS'\n#!/bin/sh\necho \"octail-test-game ${P_SERVER_UUID:-unknown} ${SERVER_PORT}\"\nEOS\nchmod +x .hello.sh\ncat > start.sh <<'EOS'\n#!/bin/sh\n# Octail test game: prints the start line, echoes console input and exits cleanly on \"stop\". It also answers on\n# its main port (TCP and UDP) with \"octail-test-game <server uuid> <port>\", so tests can check the port really\n# reaches this server.\nnc -lk -p \"${SERVER_PORT}\" -e ./.hello.sh 2>/dev/null &\nTCP=$!\n# UDP: busybox nc answers one datagram per listen, so a tester should send a few.\n(while :; do nc -u -l -p \"${SERVER_PORT}\" -w 1 -e ./.hello.sh 2>/dev/null || sleep 1; done) &\nUDP=$!\ntrap 'kill $TCP $UDP 2>/dev/null' EXIT\necho \"[test-game] Server started on port ${SERVER_PORT} (motd: ${MOTD})\"\nwhile read -r line; do\n  echo \"[test-game] echo: $line\"\n  if [ \"$line\" = \"stop\" ]; then echo \"[test-game] stopping\"; exit 0; fi\ndone\nEOS\nchmod +x start.sh\necho \"[test-game] install finished\"\n",
       "container": "ghcr.io/sneakywrld/octail-yolks:installer_alpine",
       "entrypoint": "ash"
     }

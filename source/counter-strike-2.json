@@ -223,6 +223,7 @@
   ],
   "x_octail": {
     "category": "Counter-Strike",
+    "pull_policy": "always",
     "features": {
       "players": {
         "preset": "source",

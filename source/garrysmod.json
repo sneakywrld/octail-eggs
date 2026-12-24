@@ -170,6 +170,7 @@
   ],
   "x_octail": {
     "category": "SteamCMD",
+    "pull_policy": "always",
     "features": {
       "players": "source",
       "player_query": "a2s",

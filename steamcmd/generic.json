@@ -32,7 +32,7 @@
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/bash\n# Generic SteamCMD install (Octail). Server files: /mnt/server\nset -e\n\nif [ -z \"${SRCDS_APPID}\" ]; then\n    echo \"SRCDS_APPID is not set: give the egg variable 'Steam app id' a value.\"\n    exit 1\nfi\n\n## SteamCMD\ncd /tmp\nmkdir -p /mnt/server/steamcmd /mnt/server/steamapps\ncurl -sSL -o steamcmd.tar.gz https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz\ntar -xzf steamcmd.tar.gz -C /mnt/server/steamcmd\ncd /mnt/server/steamcmd\n\n# SteamCMD fails otherwise, even as root. Tentacle gives the files back to the server user afterwards.\n# Only /mnt/server: /mnt/install (this script) is mounted read-only, and set -e stops on its chown error.\nchown -R root:root /mnt/server\nexport HOME=/mnt/server\n\nBETA=\"\"\nif [ -n \"${SRCDS_BETAID}\" ]; then BETA=\"-beta ${SRCDS_BETAID}\"; fi\nif [ -n \"${SRCDS_BETAPASS}\" ]; then BETA=\"${BETA} -betapassword ${SRCDS_BETAPASS}\"; fi\nPLATFORM=\"\"\nif [ \"${WINDOWS_INSTALL}\" == \"1\" ]; then PLATFORM=\"+@sSteamCmdForcePlatformType windows\"; fi\n\n# Anonymous login only (logged-in Steam accounts come with plan §6.7). SteamCMD sometimes exits\n# non-zero on the first run while it updates itself, so try up to three times.\nfor attempt in 1 2 3; do\n    if ./steamcmd.sh +force_install_dir /mnt/server +login anonymous ${PLATFORM} +app_update ${SRCDS_APPID} ${BETA} validate +quit 2>&1 | tee /tmp/steamcmd.log && grep -q \"Success! App '\" /tmp/steamcmd.log && ! grep -q \"ERROR! Failed to install app\" /tmp/steamcmd.log; then\n        break\n    fi\n    echo \"SteamCMD failed (attempt ${attempt}).\"\n    if [ \"${attempt}\" == \"3\" ]; then exit 1; fi\ndone\n\n## Steam client libraries many servers need\nmkdir -p /mnt/server/.steam/sdk32 /mnt/server/.steam/sdk64\ncp -v linux32/steamclient.so /mnt/server/.steam/sdk32/steamclient.so || true\ncp -v linux64/steamclient.so /mnt/server/.steam/sdk64/steamclient.so || true\n\nif [ -n \"${SERVER_BINARY}\" ] && [ -f \"/mnt/server/${SERVER_BINARY}\" ]; then\n    chmod +x \"/mnt/server/${SERVER_BINARY}\"\nfi\necho \"SteamCMD install of app ${SRCDS_APPID} finished.\"\n",
+      "script": "#!/bin/bash\n# Generic SteamCMD install (Octail). Server files: /mnt/server\nset -e\n\nif [ -z \"${SRCDS_APPID}\" ]; then\n    echo \"SRCDS_APPID is not set: give the egg variable 'Steam app id' a value.\"\n    exit 1\nfi\n\n## SteamCMD\ncd /tmp\nmkdir -p /mnt/server/steamcmd /mnt/server/steamapps\ncurl -fsSL --connect-timeout 30 --max-time 300 --retry 3 -o steamcmd.tar.gz https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz || { echo \"Downloading SteamCMD failed.\"; exit 1; }\ntar -xzf steamcmd.tar.gz -C /mnt/server/steamcmd\ncd /mnt/server/steamcmd\n\n# SteamCMD fails otherwise, even as root. Tentacle gives the files back to the server user afterwards.\n# Only /mnt/server: /mnt/install (this script) is mounted read-only, and set -e stops on its chown error.\nchown -R root:root /mnt/server\nexport HOME=/mnt/server\n\nBETA=\"\"\nif [ -n \"${SRCDS_BETAID}\" ]; then BETA=\"-beta ${SRCDS_BETAID}\"; fi\nif [ -n \"${SRCDS_BETAPASS}\" ]; then BETA=\"${BETA} -betapassword ${SRCDS_BETAPASS}\"; fi\nPLATFORM=\"\"\nif [ \"${WINDOWS_INSTALL}\" == \"1\" ]; then PLATFORM=\"+@sSteamCmdForcePlatformType windows\"; fi\n\n# Anonymous login only (logged-in Steam accounts come with plan §6.7). SteamCMD sometimes exits\n# non-zero on the first run while it updates itself, so try up to three times.\nfor attempt in 1 2 3; do\n    if ./steamcmd.sh +force_install_dir /mnt/server +login anonymous ${PLATFORM} +app_update ${SRCDS_APPID} ${BETA} validate +quit 2>&1 | tee /tmp/steamcmd.log && grep -q \"Success! App '\" /tmp/steamcmd.log && ! grep -q \"ERROR! Failed to install app\" /tmp/steamcmd.log; then\n        break\n    fi\n    echo \"SteamCMD failed (attempt ${attempt}).\"\n    if [ \"${attempt}\" == \"3\" ]; then exit 1; fi\ndone\n\n## Steam client libraries many servers need\nmkdir -p /mnt/server/.steam/sdk32 /mnt/server/.steam/sdk64\ncp -v linux32/steamclient.so /mnt/server/.steam/sdk32/steamclient.so || true\ncp -v linux64/steamclient.so /mnt/server/.steam/sdk64/steamclient.so || true\n\nif [ -n \"${SERVER_BINARY}\" ] && [ -f \"/mnt/server/${SERVER_BINARY}\" ]; then\n    chmod +x \"/mnt/server/${SERVER_BINARY}\"\nfi\necho \"SteamCMD install of app ${SRCDS_APPID} finished.\"\n",
       "container": "ghcr.io/sneakywrld/octail-yolks:installer_debian",
       "entrypoint": "bash"
     }
@@ -117,7 +117,8 @@
       "rules": [
         "nullable",
         "string",
-        "max:64"
+        "max:64",
+        "regex:/^[\\w.-]*$/"
       ],
       "sort": 6
     },
@@ -137,6 +138,7 @@
   ],
   "x_octail": {
     "category": "SteamCMD",
+    "pull_policy": "always",
     "features": {
       "sleep": {
         "mode": "udp"

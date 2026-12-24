@@ -114,6 +114,7 @@
   ],
   "x_octail": {
     "category": "Minecraft",
+    "pull_policy": "always",
     "features": {
       "sleep": {
         "mode": "minecraft_java"
