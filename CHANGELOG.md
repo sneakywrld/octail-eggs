@@ -4,7 +4,7 @@
 
 The eggs added, changed and removed by each publish.
 
-## 2026-12-24
+## 2026-12-26
 
 First publish: 161 eggs.
 

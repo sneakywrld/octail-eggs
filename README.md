@@ -28,7 +28,7 @@ Real runs on our nodes (install, start, a console command, stop): **146 passed**
 15 blocked (a login, a licence or more resources needed) and 0 not run on the current images
 yet: 100 % of runs pass and 90.7 % of eggs have one. Last smoke run: 2026-12-24. Details per egg in [TESTED.md](TESTED.md).
 
-Added in the last 30 days (since 2026-11-24): **1**, [Meowgafactory](standalone/meowgafactory.json) (2026-12-24).
+Added in the last 30 days (since 2026-11-26): **1**, [Meowgafactory](standalone/meowgafactory.json) (2026-12-24).
 
 | Category | Eggs | ✅ Passed | ❌ Failed | ⚠️ Blocked | — Untested |
 | --- | ---: | ---: | ---: | ---: | ---: |
