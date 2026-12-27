@@ -120,6 +120,14 @@ stop):
 
 Newest first. Dates are when the work landed in the panel repository; "round" is the batch of parallel work it came in.
 
+### 2026-12-26: Arclight waits out GitHub's API limit
+
+- **Arclight** is the one egg whose install needs GitHub's REST API (it searches every release by Minecraft version
+  and loader; 60 calls an hour per address without a token, one per install). On HTTP 403 or 429 the install now
+  tries again after 15, 30 and 60 seconds, or after the wait GitHub names, and does the same when the API doesn't
+  answer or answers 5xx. When the limit resets more than two minutes later it stops at once and says in how many
+  minutes to reinstall. Not run on a real node yet.
+
 ### 2026-12-24: Spigot and BungeeCord follow SpigotMC to GitHub
 
 - **Spigot and BungeeCord installs were failing**: SpigotMC left its Jenkins (`hub.spigotmc.org/jenkins`, and md_5's
