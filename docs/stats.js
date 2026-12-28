@@ -2,7 +2,7 @@
 window.OCTAIL_STATS = {
   "schema": 1,
   "repo": "sneakywrld/octail-eggs",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "eggs": 161,
   "categories": [
     {
@@ -396,7 +396,7 @@ window.OCTAIL_STATS = {
   ],
   "added": {
     "days": 30,
-    "since": "2026-11-27",
+    "since": "2026-11-28",
     "known": true,
     "eggs": [
       {
